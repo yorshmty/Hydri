@@ -1,0 +1,2536 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>HYDRI | Plantas de Tratamiento de Agua en Todo México</title>
+  <meta name="description" content="Ingeniería y fabricación de plantas de tratamiento de agua industrial, municipal y minera. Cumplimiento estricto con NOM-001-SEMARNAT-2021. Monterrey, N.L.">
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              navy: '#203b74',
+              dark: '#0b1e33',
+              darker: '#06111d',
+              teal: '#43ccb1',
+              cyan: '#00b4d8',
+              surface: '#f8fafc',
+              border: '#e2e8f0'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { width: 100%; max-width: 100vw; overflow-x: hidden; margin: 0; padding: 0; }
+    .glass-nav {
+      background: rgba(11, 30, 51, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(67, 204, 177, 0.2);
+    }
+    .hero-bg {
+      background: linear-gradient(135deg, rgba(11, 30, 51, 0.92) 0%, rgba(32, 59, 116, 0.85) 100%), 
+                  url('https://hydri.com.mx/wp-content/uploads/2024/12/ESPESADORES-1.jpeg');
+      background-size: cover;
+      background-position: center;
+    }
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -10px rgba(32, 59, 116, 0.15);
+      border-color: #43ccb1;
+    }
+    .typing-dot {
+      animation: typingAnimation 1.4s infinite ease-in-out both;
+    }
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes typingAnimation {
+      0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ===================== FONDOS ALTERNADOS INDUSTRIAL ===================== */
+    .sec-industrial { background: #0b1e33; }
+    .sec-industrial::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, rgba(67, 204, 177, 0.08), transparent 60%); z-index: 0; pointer-events: none; }
+    .sec-water { background: linear-gradient(180deg, #06111d 0%, #0b1e33 55%, #12264a 100%); }
+    .sec-water::before { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(0, 180, 216, 0.06) 0%, transparent 45%, rgba(67, 204, 177, 0.05) 100%); z-index: 0; pointer-events: none; }
+    .sec-light { background: #f8fafc; }
+    .sec-light::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 80% -10%, rgba(32, 59, 116, 0.04), transparent 50%); z-index: 0; pointer-events: none; }
+
+    /* Fondos fotográficos industriales reales de HYDRI con overlay azul oscuro */
+    .sec-plant-industrial { background: #06111d; }
+    .sec-plant-industrial::before {
+      content: ""; position: absolute; inset: 0; z-index: 0;
+      background-image: url('https://hydri.com.mx/wp-content/uploads/2024/12/ESPESADORES-1.jpeg');
+      background-size: cover; background-position: center; background-repeat: no-repeat;
+    }
+    .sec-plant-industrial::after {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: rgba(6, 16, 29, 0.82);
+    }
+
+    .sec-plant-catalog { background: #06111d; }
+    .sec-plant-catalog::before {
+      content: ""; position: absolute; inset: 0; z-index: 0;
+      background-image: url('https://i0.wp.com/hydri.com.mx/wp-content/uploads/2024/12/fisicoquimica_2.jpeg');
+      background-size: cover; background-position: center; background-repeat: no-repeat;
+    }
+    .sec-plant-catalog::after {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: rgba(6, 16, 29, 0.82);
+    }
+
+    section { position: relative; z-index: 1; }
+    .section-inner { position: relative; z-index: 2; }
+
+    /* ===================== TARJETAS UNIFICADAS (estilo oscuro elegante) ===================== */
+    .card-unified {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid #334155;
+      border-radius: 1.5rem;
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.45);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+    .card-unified:hover {
+      transform: translateY(-4px);
+      border-color: #43ccb1;
+      box-shadow: 0 28px 56px -14px rgba(67, 204, 177, 0.18);
+    }
+    .card-title { color: #F8FAFC; font-weight: 800; letter-spacing: -0.01em; }
+    .card-text { color: #CBD5E1; line-height: 1.6; }
+    .card-text strong, .card-text b { color: #F8FAFC; }
+    .badge-soft {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.08em; padding: 0.35rem 0.9rem; border-radius: 9999px;
+      border: 1px solid;
+    }
+    .badge-soft.os { border-color: #00b4d8; color: #67e8f9; background: rgba(0, 180, 216, 0.15); }
+    .badge-soft.os i { color: #00b4d8; }
+    .badge-soft.suav { border-color: #43ccb1; color: #6ee7b7; background: rgba(67, 204, 177, 0.15); }
+    .badge-soft.suav i { color: #43ccb1; }
+    .badge-soft.plant { border-color: #7c3aed; color: #c4b5fd; background: rgba(124, 58, 237, 0.15); }
+    .badge-soft.plant i { color: #7c3aed; }
+    .badge-soft.hidro { border-color: #f59e0b; color: #fcd34d; background: rgba(245, 158, 11, 0.15); }
+    .badge-soft.hidro i { color: #f59e0b; }
+    .badge-soft.nom { border-color: #ef4444; color: #fca5a5; background: rgba(239, 68, 68, 0.15); }
+    .badge-soft.nom i { color: #ef4444; }
+    .btn-secondary {
+      background: #1E293B; border: 1px solid #334155; color: #CBD5E1;
+      font-weight: 700; transition: all 0.2s ease;
+    }
+    .btn-secondary:hover { background: #334155; border-color: #43ccb1; color: #67e8f9; }
+
+    /* Eliminar el antiguo glow-card para evitar conflictos */
+    .glow-card {
+      background: rgba(15, 23, 42, 0.92) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+      border: 1px solid #334155 !important;
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.45) !important;
+    }
+    .glow-card::after { display: none !important; }
+    .glow-card:hover {
+      transform: translateY(-4px) !important;
+      border-color: #43ccb1 !important;
+      box-shadow: 0 28px 56px -14px rgba(67, 204, 177, 0.18) !important;
+    }
+
+    /* ===================== FONDOS ALTERNADOS INDUSTRIAL ===================== */
+    .metrics-bar { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0 0; }
+    .metric {
+      flex: 1 1 140px; background: rgba(255,255,255,0.6); border: 1px solid rgba(226,232,240,0.6);
+      border-radius: 1rem; padding: 1rem; text-align: center; backdrop-filter: blur(6px);
+    }
+    .metric .num { font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; font-weight: 800; color: #0b1e33; display: block; }
+    .metric .lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: #475569; margin-top: 0.35rem; display: block; }
+    .dark .metric { background: rgba(255,255,255,0.06); border-color: rgba(226,232,240,0.15); }
+    .dark .metric .num { color: #43ccb1; }
+    .dark .metric .lbl { color: #94a3b8; }
+
+    /* ===================== ANIMACIONES AL SCROLL ===================== */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ===================== LOGO RESALTADO ===================== */
+    .logo-wrap { position: relative; display: inline-block; }
+    .logo-img { width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(67,204,177,0.45)); transition: transform 0.4s ease; }
+    .logo-wrap:hover .logo-img { transform: scale(1.08); }
+    .logo-glow {
+      position: absolute; inset: -6px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(67,204,177,0.35) 0%, transparent 70%);
+      opacity: 0; transition: opacity 0.4s ease; pointer-events: none; z-index: -1;
+    }
+    .logo-wrap:hover .logo-glow { opacity: 1; }
+    .logo-text { font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 1.5rem; color: #ffffff; letter-spacing: -0.02em; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.35)); }
+
+    /* ===================== ICONOS DE SISTEMA ===================== */
+    .sys-icon {
+      width: 3.5rem; height: 3.5rem; border-radius: 1rem; display: grid; place-items: center;
+      font-size: 1.35rem; box-shadow: 0 10px 20px -5px rgba(0,0,0,0.12);
+    }
+    .sys-icon.os { background: linear-gradient(135deg, #00b4d8, #0891b2); color: #ffffff; }
+    .sys-icon.suav { background: linear-gradient(135deg, #43ccb1, #059669); color: #ffffff; }
+    .sys-icon.plant { background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #ffffff; }
+    .sys-icon.hidro { background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; }
+    .sys-icon.nom { background: linear-gradient(135deg, #ef4444, #dc2626); color: #ffffff; }
+
+    /* mejoras móviles globales */
+    @media (max-width: 768px) {
+      .badge-soft { font-size: 0.65rem; padding: 0.28rem 0.75rem; }
+      .metric { flex: 1 1 calc(50% - 0.5rem); padding: 0.85rem; }
+      .metric .num { font-size: 1.35rem; }
+      header, .hero-bg, #catalogo-buscar, #catalogo-filtros, #catalogGrid, #catalogo-grid, #modal-ficha-tecnica, form { width: 100%; max-width: 100%; min-width: unset; overflow-wrap: break-word; word-break: break-word; }
+      #catalogGrid, #catalogo-grid { grid-template-columns: 1fr !important; }
+      #modal-ficha-tecnica .bg-white.rounded-3xl { width: 100%; max-width: 100%; min-width: unset; }
+      #modal-ficha-tecnica .p-6.overflow-y-auto { width: 100%; max-width: 100%; min-width: unset; }
+    }
+
+    /* MODAL DE INFORMACIÓN DE PRODUCTOS (separado del chat IA) */
+    #product-info-modal { display: none !important; }
+    #product-info-modal.open { display: flex !important; }
+    .prod-backdrop { position: fixed; inset: 0; z-index: 55; background: rgba(6, 17, 29, 0.55); backdrop-filter: blur(6px); }
+    .prod-panel { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-start; justify-content: center; padding: 2rem 1rem; overflow-y: auto; }
+    .prod-card { width: 100%; max-width: 42rem; max-height: 90vh; background: white; border-radius: 2rem; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 25px 50px -12px rgba(6, 17, 29, 0.25); border: 1px solid rgba(226, 232, 240, 0.9); animation: prodSlide 0.35s ease-out; }
+    @keyframes prodSlide { from { opacity: 0; transform: translateY(18px) scale(0.98); } to { opacity: 1; transform: none; } }
+    .prod-close { position: absolute; top: 1rem; right: 1rem; width: 2.5rem; height: 2.5rem; border-radius: 9999px; background: #0b1e33; color: white; display: grid; place-items: center; border: none; cursor: pointer; z-index: 10; transition: background 0.2s; }
+    .prod-close:hover { background: #43ccb1; }
+    .prod-body { flex: 1; overflow-y: auto; padding: 1.5rem 2rem; display: grid; grid-template-columns: 1fr; gap: 1.75rem; }
+    @media (min-width: 768px) { .prod-body { grid-template-columns: 14rem 1fr; } }
+    .prod-media { display: flex; flex-direction: column; gap: 1rem; }
+    .prod-img-wrap { height: 22rem; border-radius: 1.5rem; overflow: hidden; background: #0b1e33; position: relative; }
+    .prod-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .prod-tag { position: absolute; bottom: 1rem; left: 1rem; background: rgba(11, 30, 51, 0.9); color: #43ccb1; border: 1px solid rgba(67, 204, 177, 0.4); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.35rem 0.8rem; border-radius: 9999px; }
+    .prod-actions { display: flex; flex-direction: column; gap: 0.6rem; }
+    .prod-meta { display: flex; flex-direction: column; gap: 0.75rem; }
+    .prod-category { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #203b74; background: rgba(32, 59, 116, 0.1); padding: 0.35rem 0.9rem; border-radius: 9999px; display: inline-block; }
+    .prod-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 800; color: #0b1e33; line-height: 1.1; }
+    .prod-desc { color: #475569; font-size: 0.9rem; line-height: 1.6; }
+    .prod-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 1.5rem; padding: 1.15rem; }
+    .prod-box h4 { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #203b74; margin: 0 0 0.75rem 0; display: flex; align-items: center; gap: 0.5rem; }
+    .prod-box h4 i { color: #43ccb1; font-size: 0.85rem; }
+    .prod-specs { color: #334155; font-size: 0.85rem; line-height: 1.6; }
+    .prod-list { list-style: none; margin: 0; padding: 0; color: #334155; font-size: 0.85rem; line-height: 1.6; }
+    .prod-list li { padding: 0.35rem 0; border-bottom: 1px solid #f1f5f9; display: flex; align-items: flex-start; gap: 0.5rem; }
+    .prod-list li:last-child { border-bottom: none; }
+    .prod-list li i { color: #43ccb1; font-size: 0.75rem; margin-top: 0.05rem; flex-shrink: 0; }
+    .prod-benefits { background: rgba(32, 59, 116, 0.04); border: 1px solid rgba(67, 204, 177, 0.2); }
+    .prod-benefits h4 i { color: #43ccb1; }
+  </style>
+
+  <!-- PROTECCIÓN DE DEMO TEMPORAL B2B -->
+  <script>
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      // Bloquear F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+S
+      if (e.keyCode === 123 || 
+          (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) ||
+          (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83))) {
+        e.preventDefault();
+        return false;
+      }
+    });
+    console.log('%c HYDRI DEMO PRIVADO - PROHIBIDA LA COPIA O REPRODUCCIÓN ', 'background: #203b74; color: #43ccb1; font-size: 14px; font-weight: bold;');
+  </script>
+
+<style id="vertice-mobile-opt">
+html, body { box-sizing: border-box; max-width: 100vw; overflow-x: hidden !important; }
+img, video, iframe, svg { max-width: 100%; height: auto; display: block; }
+@media (max-width: 768px) {
+  body { font-size: 15px; }
+  header, nav, main, section, footer, .container, .wrapper { padding-left: 14px !important; padding-right: 14px !important; }
+  [class*="grid"], [class*="row"], [class*="cols"], .cards { grid-template-columns: 1fr !important; flex-direction: column !important; }
+  input, select, textarea { font-size: 16px !important; max-width: 100% !important; }
+  button, .btn { min-height: 48px !important; }
+  [class*="chat"], [id*="chat"], [class*="widget"], [id*="widget"] { max-width: calc(100vw - 24px) !important; width: 100% !important; }
+  /* Evitar que videos del avatar se oculten en móvil */
+  video { display: block !important; width: 100% !important; height: auto !important; }
+  /* Modal producto en 1 columna y scroll cómodo en móvil */
+  .prod-panel { padding: 1rem 0.5rem !important; align-items: stretch !important; }
+  .prod-card { max-height: 95vh !important; border-radius: 1.5rem !important; }
+  .prod-body { padding: 1rem 1.25rem !important; grid-template-columns: 1fr !important; gap: 1.25rem !important; }
+  .prod-img-wrap { height: 14rem !important; }
+  .prod-close { top: 0.5rem !important; right: 0.5rem !important; width: 2rem !important; height: 2rem !important; }
+  /* Chat IA ajustado al ancho de pantalla en móvil */
+  #hydri-bot-window { left: 10px !important; right: 10px !important; width: auto !important; max-width: calc(100vw - 20px) !important; height: auto !important; max-height: 78vh !important; bottom: 75px !important; transform: none !important; }
+  #hydri-bot-container { left: 0 !important; right: 0 !important; justify-content: center !important; padding-bottom: 1rem !important; }
+  #hydri-bot-window input, #hydri-bot-window button { min-height: 44px !important; font-size: 16px !important; }
+}
+
+/* ===================== CATÁLOGO DE INGENIERÍA, SERVICIOS Y REFACCIONES ===================== */
+#catalogo-ingenieria .section-inner { max-width: 100%; }
+.linea-btn { white-space: nowrap; }
+
+.tarjeta-catalogo {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.tarjeta-catalogo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -4px rgba(32,59,116,0.08);
+  border-color: #43ccb1;
+}
+.tarjeta-catalogo .chip {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 0.25rem;
+}
+.tarjeta-catalogo h4 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0b1e33;
+  margin: 0;
+  line-height: 1.25;
+}
+.tarjeta-catalogo p.resumen {
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tarjeta-catalogo .btn-ver-ficha {
+  margin-top: auto;
+  width: fit-content;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #203b74;
+  background: #203b74;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+.tarjeta-catalogo .btn-ver-ficha:hover {
+  background: #43ccb1;
+  border-color: #43ccb1;
+  color: #0b1e33;
+}
+.oculto { display: none !important; }
+
+/* Modal ficha técnica */
+#modal-ficha-tecnica { display: none !important; }
+#modal-ficha-tecnica.visible { display: flex !important; }
+#ficha-contenido h2, #ficha-contenido h3, #ficha-contenido h4 { color: #0b1e33; font-weight: 800; margin-top: 1rem; }
+#ficha-contenido h2:first-child, #ficha-contenido h3:first-child, #ficha-contenido h4:first-child { margin-top: 0; }
+#ficha-contenido p { color: #334155; line-height: 1.6; margin: 0.75rem 0; }
+#ficha-contenido ul { color: #334155; line-height: 1.6; margin: 0.5rem 0 0.5rem 1.25rem; padding-left: 1rem; }
+#ficha-contenido ul li { margin-bottom: 0.35rem; }
+
+/* Estilos de hoja de ficha PDF (se muestra solo al imprimir) */
+.hoja-pdf { font-family: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif; font-size: 11px; color: #1a202c; line-height: 1.4; background:#fff; }
+.hoja-pdf .header { border-bottom: 2px solid #203b74; padding-bottom: 8px; margin-bottom: 14px; text-align: center; }
+.hoja-pdf .header strong { font-size: 15px; color: #203b74; display: block; letter-spacing: 0.5px; font-weight: 800; }
+.hoja-pdf .header span { font-size: 9.5px; color: #475569; display: block; margin-top: 2px; }
+.hoja-pdf .titulo { color: #203b74; font-size: 15px; font-weight: 800; margin: 10px 0 6px 0; text-align: center; letter-spacing: 0.3px; }
+.hoja-pdf .meta { font-size: 9px; color: #475569; margin-bottom: 10px; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px; }
+.hoja-pdf .meta p { margin: 2px 0; }
+.hoja-pdf h2 { color: #203b74; font-size: 11px; font-weight: 800; margin: 10px 0 4px 0; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid #e2e8f0; padding-bottom: 2px; }
+.hoja-pdf p { font-size: 9.5px; color: #334155; margin: 4px 0; text-align: justify; }
+.hoja-pdf .footer { border-top: 1px solid #cbd5e1; padding-top: 8px; margin-top: 14px; font-size: 8.5px; color: #475569; text-align: center; line-height: 1.4; }
+
+/* Impresión directa: solo muestra el contenedor de ficha PDF, todo lo demás se oculta */
+@media print {
+  @page { size: letter; margin: 0; }
+  body > * { display: none !important; }
+  #contenedor-impresion-directa { display: block !important; position: static !important; width: 100% !important; height: auto !important; overflow: visible !important; padding: 16mm; }
+  #contenedor-impresion-directa * { visibility: visible !important; }
+  body { background: #ffffff !important; }
+}
+
+/* Ajuste pestañas móvil */
+@media (max-width: 640px) {
+  .linea-btn { font-size: 0.7rem; padding: 0.4rem 0.6rem; }
+  .linea-btn span { display: none; }
+  #catalogo-ver-todos { width: 100%; padding: 0.75rem 1rem; justify-content: center; }
+}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-teal selection:text-slate-900">
+  <div id="contenedor-impresion-directa" style="display:none;"></div>
+
+  <!-- TOP BAR CORPORATIVA -->
+  <div class="bg-brand-darker text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div class="flex items-center space-x-4">
+        <span class="flex items-center"><i class="fa-solid fa-location-dot text-brand-teal mr-1.5"></i> Sede Monterrey, N.L. &bull; Cobertura en toda la República Mexicana</span>
+        <span class="hidden md:inline text-slate-600">|</span>
+        <span class="hidden md:flex items-center text-brand-teal font-medium"><i class="fa-solid fa-shield-check mr-1"></i> Garantía NOM-001-SEMARNAT-2021</span>
+      </div>
+      <div class="flex items-center space-x-4 text-[11px] tracking-wider font-medium text-slate-300">
+        <div class="flex items-center space-x-1.5">
+          <span class="text-[9px] uppercase tracking-widest text-slate-400 font-bold">ATENCIÓN DIRECTA:</span>
+          <a href="tel:+528131012697" class="flex items-center hover:text-white transition duration-200">
+            <i class="fa-solid fa-phone text-[9px] text-brand-teal/80 mr-1.5"></i>
+            <span>+52 (81) 3101-2697</span>
+          </a>
+        </div>
+        <span class="h-3 w-px bg-slate-700"></span>
+        <a href="mailto:ventas@hydri.com.mx" class="flex items-center hover:text-white transition duration-200">
+          <i class="fa-regular fa-envelope text-[11px] text-brand-teal/80 mr-1.5"></i>
+          <span>ventas@hydri.com.mx</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER STICKY CON MENÚ MÓVIL DESPLEGABLE -->
+  <header class="sticky top-0 z-40 glass-nav transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center space-x-3 logo-wrap">
+        <div class="logo-glow"></div>
+        <img src="https://i0.wp.com/hydri.com.mx/wp-content/uploads/2024/12/logoHydri.png" alt="HYDRI" class="logo-img" onerror="this.onerror=null; this.src='https://hydri.com.mx/wp-content/uploads/2024/12/logoHydri.png'">
+        <span class="logo-text hidden sm:inline">HYDRI</span>
+      </a>
+
+      <!-- Navegación Desktop -->
+      <nav class="hidden lg:flex items-center space-x-8 text-sm font-semibold text-slate-200">
+        <a href="#mercados" class="hover:text-brand-teal transition">Mercados</a>
+        <a href="#catalogo" class="hover:text-brand-teal transition">Soluciones & Equipos</a>
+        <a href="#normativa" class="hover:text-brand-teal transition">NOM-001-SEMARNAT</a>
+        <a href="#nosotros" class="hover:text-brand-teal transition">Nosotros</a>
+      </nav>
+
+      <!-- Header CTAs & Hamburger Button -->
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <a href="https://wa.me/528131012697?text=Qu%C3%A9%20tal%20Ing.%20Rub%C3%AD,%20me%20gustar%C3%ADa%20tratar%20con%20ustedes%20sobre%20un%20proyecto%20industrial%20de%20tratamiento%20de%20agua." target="_blank" class="hidden sm:inline-flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition shadow-lg shadow-emerald-950/30">
+          <i class="fa-brands fa-whatsapp text-sm"></i>
+          <span>WhatsApp Ventas</span>
+        </a>
+        <button onclick="openBotModal()" class="bg-gradient-to-r from-brand-teal to-brand-cyan hover:opacity-95 text-slate-950 px-3.5 sm:px-5 py-2.5 rounded-xl text-xs font-extrabold flex items-center space-x-1.5 sm:space-x-2 transition shadow-lg shadow-brand-teal/20">
+          <i class="fa-solid fa-robot text-sm"></i>
+          <span>Cotizar con IA</span>
+        </button>
+
+        <!-- Botón Hamburguesa Móvil (Ajuste 5) -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden text-white p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 focus:outline-none" aria-label="Abrir Menú">
+          <i id="menuIcon" class="fa-solid fa-bars text-lg text-brand-teal"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Móvil Desplegable (Ajuste 5) -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-brand-darker/98 border-t border-slate-800 px-6 py-5 space-y-4 shadow-2xl transition-all animate-fade-in">
+      <nav class="flex flex-col space-y-3.5 text-sm font-semibold text-slate-200">
+        <a href="#mercados" onclick="toggleMobileMenu()" class="hover:text-brand-teal transition flex items-center space-x-2.5 py-1">
+          <i class="fa-solid fa-industry text-brand-teal w-5"></i>
+          <span>Mercados y Sectores</span>
+        </a>
+        <a href="#catalogo" onclick="toggleMobileMenu()" class="hover:text-brand-teal transition flex items-center space-x-2.5 py-1">
+          <i class="fa-solid fa-sliders text-brand-teal w-5"></i>
+          <span>Soluciones & Equipos</span>
+        </a>
+        <a href="#normativa" onclick="toggleMobileMenu()" class="hover:text-brand-teal transition flex items-center space-x-2.5 py-1">
+          <i class="fa-solid fa-shield-halved text-brand-teal w-5"></i>
+          <span>NOM-001-SEMARNAT-2021</span>
+        </a>
+        <a href="#nosotros" onclick="toggleMobileMenu()" class="hover:text-brand-teal transition flex items-center space-x-2.5 py-1">
+          <i class="fa-solid fa-building-columns text-brand-teal w-5"></i>
+          <span>Nosotros y Cobertura</span>
+        </a>
+      </nav>
+      <div class="pt-3 border-t border-slate-800 flex flex-col gap-2">
+        <a href="https://wa.me/528131012697?text=Qu%C3%A9%20tal%20Ing.%20Rub%C3%AD,%20me%20gustar%C3%ADa%20tratar%20con%20ustedes%20sobre%20un%20proyecto%20industrial%20de%20tratamiento%20de%20agua." target="_blank" class="w-full inline-flex items-center justify-center space-x-2 bg-emerald-600 text-white py-2.5 rounded-xl text-xs font-bold">
+          <i class="fa-brands fa-whatsapp text-sm"></i>
+          <span>WhatsApp Directo (+52 81 3101 2697)</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION INDUSTRIAL -->
+  <section class="relative hero-bg text-white py-24 sm:py-32 px-4 sm:px-6 overflow-hidden">
+    <div class="max-w-7xl mx-auto relative z-10 reveal reveal-delay-1">
+      <div class="max-w-3xl space-y-6">
+        
+        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-brand-dark/90 border border-brand-teal/40 text-brand-teal text-xs font-bold tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-brand-teal animate-pulse"></span>
+          <span>+20 AÑOS DE EXPERIENCIA &bull; COBERTURA EN TODA LA REPÚBLICA MEXICANA</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight leading-[1.15]">
+          Ingeniería y Fabricación de Plantas de Tratamiento de Agua <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal via-cyan-300 to-sky-400">Industrial, Municipal y Minera</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-200 font-light leading-relaxed">
+          Diseñamos trenes integrales de clarificación lamelar, flotación DAF, ósmosis inversa y biorreactores MBR. Cumplimiento garantizado ante CONAGUA y SEMARNAT con cero paros de planta.
+        </p>
+
+        <!-- Doble CTA -->
+        <div class="flex flex-col sm:flex-row gap-4 pt-4">
+          <button onclick="startBotWizard()" class="px-7 py-4 rounded-xl bg-gradient-to-r from-brand-teal to-brand-cyan hover:opacity-95 text-slate-950 font-black text-sm tracking-wide flex items-center justify-center space-x-3 shadow-2xl shadow-brand-teal/30 transition transform hover:-translate-y-0.5">
+            <i class="fa-solid fa-calculator text-base"></i>
+            <span>Dimensionar mi Planta con IA (1 min)</span>
+          </button>
+          
+          <a href="https://wa.me/528131012697?text=Qu%C3%A9%20tal%20Ing.%20Rub%C3%AD,%20me%20gustar%C3%ADa%20tratar%20con%20ustedes%20sobre%20un%20proyecto%20industrial%20de%20tratamiento%20de%20agua." target="_blank" class="px-7 py-4 rounded-xl bg-slate-900/80 hover:bg-slate-900 border border-slate-700 hover:border-brand-teal text-white font-bold text-sm transition flex items-center justify-center space-x-2">
+            <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+            <span>Hablar con un Ingeniero (+52 81 3101 2697)</span>
+          </a>
+        </div>
+
+        <!-- Métricas Rápidas -->
+        <div class="grid grid-cols-3 gap-6 pt-8 border-t border-slate-700/80">
+          <div>
+            <div class="text-2xl sm:text-3xl font-black text-white font-display">100%</div>
+            <div class="text-xs text-slate-300">Normativa NOM-001</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-black text-brand-teal font-display">21+</div>
+            <div class="text-xs text-slate-300">Sistemas Especializados</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-black text-white font-display">32 Estados</div>
+            <div class="text-xs text-slate-300">Cobertura en Todo México</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE MERCADOS (3 TARJETAS INTERACTIVAS) -->
+  <section id="mercados" class="sec-plant-industrial border-b border-slate-800/50 py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 section-inner reveal reveal-delay-1">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-xs font-bold text-cyan-300 uppercase tracking-widest bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">Sectores Especializados</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white font-display">Soluciones Diseñadas por Sector</h2>
+        <p class="text-slate-300 text-sm sm:text-base">Atendemos con precisión técnica los requerimientos hídricos más exigentes de la industria manufacturera, entidades públicas y operaciones mineras en México.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        
+        <!-- Tarjeta Industrial -->
+        <div class="p-8 rounded-3xl border border-slate-700 card-unified flex flex-col justify-between reveal reveal-delay-1">
+          <div>
+            <div class="w-14 h-14 rounded-2xl sys-icon os mb-6">
+              <i class="fa-solid fa-filter text-cyan-300"></i>
+            </div>
+            <span class="badge-soft os"><i class="fa-solid fa-filter"></i> Ósmosis Inversa Industrial</span>
+            <h3 class="card-title text-2xl font-bold font-display mb-3 mt-3">Sector Industrial</h3>
+            <p class="card-text text-xs sm:text-sm leading-relaxed mb-6">
+              Agua de proceso para calderas y torres, sistemas de recirculación interna y tratamiento de efluentes complejos para alcanzar cero descarga líquida (ZLD).
+            </p>
+            <ul class="text-xs space-y-2.5 card-text font-medium border-t border-slate-700 pt-5">
+              <li class="flex items-center"><i class="fa-solid fa-check text-cyan-300 mr-2"></i> Ósmosis Inversa & Desmineralización</li>
+              <li class="flex items-center"><i class="fa-solid fa-check text-cyan-300 mr-2"></i> Unidades DAF (Grasas y Aceites)</li>
+              <li class="flex items-center"><i class="fa-solid fa-check text-cyan-300 mr-2"></i> Biorreactores de Membrana MBR</li>
+            </ul>
+          </div>
+          <div class="pt-6 mt-6 border-t border-slate-700">
+            <button onclick="openProductInfo('osmosis-inversa')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs transition flex items-center justify-center space-x-2 border border-slate-600">
+              <i class="fa-solid fa-calculator text-cyan-300"></i>
+              <span>Ver Ósmosis Inversa Industrial</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tarjeta Municipal -->
+        <div class="p-8 rounded-3xl border border-slate-700 card-unified flex flex-col justify-between reveal reveal-delay-2">
+          <div>
+            <div class="w-14 h-14 rounded-2xl sys-icon suav mb-6">
+              <i class="fa-solid fa-water text-emerald-300"></i>
+            </div>
+            <span class="badge-soft suav"><i class="fa-solid fa-water"></i> Plantas Tratadoras</span>
+            <h3 class="card-title text-2xl font-bold font-display mb-3 mt-3">Sector Municipal</h3>
+            <p class="card-text text-xs sm:text-sm leading-relaxed mb-6">
+              Clarificación masiva de agua potable, plantas paquete modulares sanitarias y saneamiento de aguas negras urbanas para riego y servicio público.
+            </p>
+            <ul class="text-xs space-y-2.5 card-text font-medium border-t border-slate-700 pt-5">
+              <li class="flex items-center"><i class="fa-solid fa-check text-emerald-300 mr-2"></i> Plantas Paquete Sanitarias Plug & Play</li>
+              <li class="flex items-center"><i class="fa-solid fa-check text-emerald-300 mr-2"></i> Clarificadores de Contacto de Sólidos</li>
+              <li class="flex items-center"><i class="fa-solid fa-check text-emerald-300 mr-2"></i> Filtros Percoladores y Digestores</li>
+            </ul>
+          </div>
+          <div class="pt-6 mt-6 border-t border-slate-700">
+            <button onclick="openProductInfo('paquete-sanitaria')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs transition flex items-center justify-center space-x-2 border border-slate-600">
+              <i class="fa-solid fa-calculator text-emerald-300"></i>
+              <span>Ver Planta Paquete Sanitaria</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tarjeta Minería -->
+        <div class="p-8 rounded-3xl border border-slate-700 card-unified flex flex-col justify-between reveal reveal-delay-3">
+          <div>
+            <div class="w-14 h-14 rounded-2xl sys-icon hidro mb-6">
+              <i class="fa-solid fa-mountain text-amber-300"></i>
+            </div>
+            <span class="badge-soft hidro"><i class="fa-solid fa-mountain"></i> Hidroneumáticos Minería</span>
+            <h3 class="card-title text-2xl font-bold font-display mb-3 mt-3">Sector Minería</h3>
+            <p class="card-text text-xs sm:text-sm leading-relaxed mb-6">
+              Manejo de jales, espesamiento de pasta, mecanismos de accionamiento pesado (Drives) con control de torque y recuperación agresiva de agua en sitio.
+            </p>
+            <ul class="text-xs space-y-2.5 card-text font-medium border-t border-slate-700 pt-5">
+              <li class="flex items-center"><i class="fa-solid fa-check text-amber-300 mr-2"></i> Espesadores de Gravedad y Pasta</li>
+              <li class="flex items-center"><i class="fa-solid fa-check text-amber-300 mr-2"></i> Unidades Motrices (Drives) de Alto Torque</li>
+              <li class="flex items-center"><i class="fa-solid fa-check text-amber-300 mr-2"></i> Silos de Cal y Dosificación Química</li>
+            </ul>
+          </div>
+          <div class="pt-6 mt-6 border-t border-slate-700">
+            <button onclick="openProductInfo('espesadores')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs transition flex items-center justify-center space-x-2 border border-slate-600">
+              <i class="fa-solid fa-calculator text-amber-300"></i>
+              <span>Ver Espesadores y Drives</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO INTERACTIVO DE SOLUCIONES (26 EQUIPOS Y REFACCIONES) -->
+  <section id="catalogo" class="sec-plant-catalog border-b border-slate-800/50 py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 section-inner reveal reveal-delay-1 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="space-y-2">
+          <span class="text-xs font-bold text-cyan-300 uppercase tracking-widest bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">Ingeniería &amp; Manufactura</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white font-display">Catálogo de Equipos, Servicios y Refacciones</h2>
+          <p class="text-slate-300 text-sm">Ingeniería y manufactura desde Monterrey con envíos e instalación en toda la República Mexicana.</p>
+        </div>
+        <div class="relative w-full md:w-96">
+          <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input type="text" id="catalogo-buscar" placeholder="Buscar equipo, proceso o refacción (MBR, drive, DAF…)" class="w-full pl-10 pr-4 py-3 rounded-2xl border border-slate-600 bg-slate-900/80 text-white placeholder-slate-400 shadow-sm focus:ring-2 focus:ring-cyan-400 focus:border-cyan-400 outline-none text-sm transition">
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2" id="catalogo-filtros">
+        <button onclick="filtrarCatalogoLinea('todos', this)" class="linea-btn active px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 transition shadow-sm border border-cyan-400">Todos <span class="text-[10px] opacity-80 ml-1">(26)</span></button>
+        <button onclick="filtrarCatalogoLinea('biologico-membranas', this)" class="linea-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/90 text-slate-200 hover:bg-slate-700 hover:text-white transition border border-slate-600">Tratamiento Biológico y Membranas</button>
+        <button onclick="filtrarCatalogoLinea('clarificacion-fisicoquimico', this)" class="linea-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/90 text-slate-200 hover:bg-slate-700 hover:text-white transition border border-slate-600">Clarificación y Fisicoquímico</button>
+        <button onclick="filtrarCatalogoLinea('lodos-espesamiento-filtracion', this)" class="linea-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/90 text-slate-200 hover:bg-slate-700 hover:text-white transition border border-slate-600">Lodos, Espesamiento y Filtración</button>
+        <button onclick="filtrarCatalogoLinea('drives-retrofits-refacciones', this)" class="linea-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/90 text-slate-200 hover:bg-slate-700 hover:text-white transition border border-slate-600">Drives, Retrofits y Refacciones</button>
+      </div>
+      <p id="catalogo-contador" class="text-xs text-slate-300 font-medium">Mostrando <span id="catalogo-total">0</span> equipos y servicios</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="catalogo-grid"></div>
+      <div class="mt-8 flex justify-center">
+        <button id="catalogo-ver-todos" onclick="toggleMostrarTodosCatalogo()" class="px-8 py-3 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm hover:bg-cyan-400 transition shadow-lg shadow-cyan-500/20 flex items-center space-x-2">
+          <span id="catalogo-ver-todos-texto">Ver todos (26)</span>
+          <i class="fa-solid fa-chevron-down text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- MODAL FICHA TÉCNICA -->
+  <div id="modal-ficha-tecnica" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-sm" onclick="cerrarFichaTecnicaDesdeBackdrop(event)">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <div class="bg-slate-50 p-5 border-b border-slate-200 flex items-center justify-between">
+        <h3 id="ficha-titulo" class="text-xl font-bold text-brand-dark font-display">Ficha Técnica</h3>
+        <button onclick="cerrarFichaTecnica()" class="w-9 h-9 rounded-xl bg-slate-200 text-slate-600 flex items-center justify-center hover:bg-slate-300 transition"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-6 overflow-y-auto max-h-[60vh]" id="ficha-contenido">
+        <!-- Contenido de la ficha -->
+      </div>
+      <div class="p-5 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+        <span id="ficha-linea" class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Línea de servicio</span>
+        <div class="flex gap-2">
+          <button onclick="descargarFichaAislada(window.FICHA_EQUIPO_ACTUAL)" class="px-5 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-100 transition">Imprimir / PDF</button>
+          <button onclick="cerrarFichaTecnica()" class="px-5 py-2 rounded-xl bg-brand-navy text-white font-bold text-xs hover:bg-brand-dark transition">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BANNER INTERMEDIO DE CONVERSIÓN (NOM-001-SEMARNAT-2021) -->
+  <section id="normativa" class="py-20 bg-brand-dark text-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(#43ccb1_1px,transparent_1px)] [background-size:24px_24px] opacity-10"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="bg-gradient-to-r from-brand-darker via-brand-navy to-brand-dark p-8 sm:p-14 rounded-3xl border border-brand-teal/30 shadow-2xl">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-red-950/80 border border-red-700 text-red-300 text-xs font-bold uppercase">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span>Vigencia Obligatoria CONAGUA / SEMARNAT</span>
+            </div>
+            
+            <h3 class="text-3xl sm:text-4xl font-extrabold font-display leading-tight">
+              ¿Tu empresa ya cumple con los límites de la nueva <span class="text-brand-teal">NOM-001-SEMARNAT-2021</span>?
+            </h3>
+
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Las nuevas disposiciones establecen parámetros críticos en <strong>Toxicidad Aguda, DQO, Nitrógeno Total, Fósforo y Grasas</strong>. En HYDRI rediseñamos trenes de tratamiento y suministramos sistemas DAF y MBR que garantizan descargas 100% dentro de norma, evitando clausuras y sanciones millonarias.
+            </p>
+
+            <div class="pt-3 flex flex-wrap gap-4">
+              <button onclick="openBotWithContext('Cumplimiento NOM-001-SEMARNAT-2021')" class="px-6 py-3.5 rounded-xl bg-brand-teal hover:bg-cyan-400 text-slate-950 font-black text-xs transition flex items-center space-x-2 shadow-lg shadow-brand-teal/20">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Diagnosticar Cumplimiento con IA</span>
+              </button>
+              
+              <a href="https://wa.me/528131012697?text=Qu%C3%A9%20tal%20Ing.%20Rub%C3%AD,%20me%20gustar%C3%ADa%20tratar%20con%20ustedes%20sobre%20un%20proyecto%20industrial%20de%20tratamiento%20de%20agua." target="_blank" class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs border border-slate-700 transition flex items-center space-x-2">
+                <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                <span>Agendar Auditoría Técnica</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 bg-brand-darker/90 rounded-2xl p-6 border border-slate-800 space-y-3.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-brand-teal border-b border-slate-800 pb-2.5 flex items-center justify-between">
+              <span>Parámetros Regulados</span>
+              <i class="fa-solid fa-vial"></i>
+            </h4>
+            <div class="space-y-2 text-xs">
+              <div class="flex justify-between items-center text-slate-300">
+                <span>Toxicidad Aguda:</span>
+                <span class="font-bold text-emerald-400">Garantía MBR HYDRI</span>
+              </div>
+              <div class="flex justify-between items-center text-slate-300">
+                <span>Remoción de DQO:</span>
+                <span class="font-bold text-brand-teal">&gt; 90% Eficiencia</span>
+              </div>
+              <div class="flex justify-between items-center text-slate-300">
+                <span>Grasas y Aceites:</span>
+                <span class="font-bold text-cyan-300">&lt; 15 mg/L con DAF</span>
+              </div>
+              <div class="flex justify-between items-center text-slate-300">
+                <span>Sólidos Suspendidos (SST):</span>
+                <span class="font-bold text-emerald-400">Cumplimiento Total</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSOTROS & COBERTURA -->
+  <section id="nosotros" class="sec-light border-b border-slate-200 py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 section-inner reveal reveal-delay-1">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-4">
+          <span class="text-xs font-bold text-cyan-300 uppercase tracking-widest bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">Ingeniería Hidráulica</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy font-display">Más de Dos Décadas Asegurando el Recurso Hídrico</h2>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            En <strong class="text-brand-navy">HYDRI</strong> combinamos diseño electromecánico, modelado hidráulico y procesos químicos avanzados para entregar proyectos llave en mano. Contamos con ingeniería propia en Monterrey, pruebas de jarras en laboratorio y soporte de puesta en marcha en toda la República Mexicana.
+          </p>
+          <div class="pt-2 grid grid-cols-2 gap-4 text-xs font-semibold text-slate-600">
+            <div class="flex items-center"><i class="fa-solid fa-circle-check text-brand-teal mr-2 text-sm"></i> Fabricación en Inox 304/316</div>
+            <div class="flex items-center"><i class="fa-solid fa-circle-check text-brand-teal mr-2 text-sm"></i> Sistemas CIP Integrados</div>
+            <div class="flex items-center"><i class="fa-solid fa-circle-check text-brand-teal mr-2 text-sm"></i> Automatización PLC / SCADA</div>
+            <div class="flex items-center"><i class="fa-solid fa-circle-check text-brand-teal mr-2 text-sm"></i> Puesta en Marcha en Sitio</div>
+          </div>
+        </div>
+
+        <div class="card-unified p-8 rounded-3xl border border-slate-700 shadow-sm space-y-6">
+          <h3 class="card-title text-lg font-bold font-display">Contacto y Oficinas Corporativas</h3>
+          <div class="space-y-4 text-xs card-text">
+            <div class="flex items-start space-x-3">
+              <i class="fa-solid fa-location-dot text-cyan-300 text-base mt-0.5"></i>
+              <div>
+                <strong class="text-white block text-sm">Oficinas Monterrey:</strong>
+                <span class="text-slate-300">Av. Eugenio Garza Sada #3820, Piso 8 Oficina 803, Col. Mas Palomas, C.P. 64780, Monterrey, N.L., México.</span>
+              </div>
+            </div>
+            <div class="flex items-center space-x-3">
+              <i class="fa-brands fa-whatsapp text-emerald-300 text-base"></i>
+              <div>
+                <strong class="text-white block text-sm">Ventas & Asesoría Técnica:</strong>
+                <a href="https://wa.me/528131012697" class="text-cyan-300 font-semibold hover:underline">+52 (81) 3101-2697</a>
+              </div>
+            </div>
+            <div class="flex items-center space-x-3">
+              <i class="fa-solid fa-envelope text-cyan-300 text-base"></i>
+              <div>
+                <strong class="text-white block text-sm">Correo Electrónico:</strong>
+                <a href="mailto:ventas@hydri.com.mx" class="text-cyan-300 font-semibold hover:underline">ventas@hydri.com.mx</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER LIMPIO -->
+  <footer class="bg-brand-darker text-slate-400 text-xs py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-4 gap-8 mb-8 reveal reveal-delay-3">
+      <div class="space-y-3">
+        <a href="#" class="logo-wrap inline-block mb-2">
+          <div class="logo-glow"></div>
+          <img src="https://i0.wp.com/hydri.com.mx/wp-content/uploads/2024/12/logoHydri.png" alt="HYDRI" class="logo-img" onerror="this.onerror=null; this.src='https://hydri.com.mx/wp-content/uploads/2024/12/logoHydri.png'">
+          <span class="logo-text inline-block">HYDRI</span>
+        </a>
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          Especialistas en ingeniería, diseño y manufactura de equipos para tratamiento, clarificación y purificación de agua en México.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-3">Soluciones</h4>
+        <ul class="space-y-1.5 text-slate-300 text-xs">
+          <li><a href="#catalogo" class="hover:text-brand-teal transition">Ósmosis Inversa Industrial</a></li>
+          <li><a href="#catalogo" class="hover:text-brand-teal transition">Flotación por Aire Disuelto (DAF)</a></li>
+          <li><a href="#catalogo" class="hover:text-brand-teal transition">Biorreactores de Membrana (MBR)</a></li>
+          <li><a href="#catalogo" class="hover:text-brand-teal transition">Clarificadores Lamelares</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-3">Sede Monterrey</h4>
+        <p class="text-slate-300 leading-relaxed text-xs">
+          Av. Eugenio Garza Sada #3820<br>
+          Piso 8, Oficina 803, Col. Mas Palomas<br>
+          Monterrey, N.L., México.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-3">Atención Inmediata</h4>
+        <p class="text-slate-300 mb-2">WhatsApp: +52 81 3101 2697</p>
+        <p class="text-slate-300 mb-4">ventas@hydri.com.mx</p>
+        <button onclick="openBotModal()" class="w-full py-2 bg-brand-teal hover:bg-emerald-400 text-slate-950 font-black rounded-lg transition text-xs flex items-center justify-center space-x-1">
+          <i class="fa-solid fa-robot"></i>
+          <span>Abrir Asistente IA</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500 gap-2">
+      <div>&copy; 2026 HYDRI. Todos los derechos reservados.</div>
+      <div>Equipos y Sistemas de Agua &bull; Monterrey, Nuevo León, México.</div>
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- MODAL DE INFORMACIÓN DE PRODUCTOS (NO ES EL CHAT IA) -->
+  <!-- ======================================================== -->
+  <div id="product-info-modal" class="hidden">
+    <div class="prod-backdrop" onclick="closeProductInfo()"></div>
+    <div class="prod-panel">
+      <div class="prod-card">
+        <button class="prod-close" onclick="closeProductInfo()" aria-label="Cerrar información de producto">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+        <div class="prod-body">
+          <div class="prod-media">
+            <div class="prod-img-wrap">
+              <img id="prod-image" src="" alt="" loading="lazy" onerror="this.src='https://hydri.com.mx/wp-content/uploads/2024/12/ESPESADORES-1.jpeg'">
+              <span id="prod-tag" class="prod-tag"></span>
+            </div>
+            <div class="prod-actions">
+              <button id="prod-cotizar" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-teal to-brand-cyan text-slate-950 font-black text-xs tracking-wide flex items-center justify-center space-x-2 shadow-lg shadow-brand-teal/30 transition hover:-translate-y-0.5">
+                <i class="fa-solid fa-calculator"></i>
+                <span>Dimensionar este equipo con IA</span>
+              </button>
+              <a href="https://wa.me/528131012697?text=Qu%C3%A9%20tal%20Ing.%20Rub%C3%AD,%20me%20gustar%C3%ADa%20tratar%20con%20ustedes%20sobre%20un%20proyecto%20industrial%20de%20tratamiento%20de%20agua." target="_blank" class="w-full py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-white font-bold text-xs transition flex items-center justify-center space-x-2 hover:bg-slate-900">
+                <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                <span>Hablar con un Ingeniero</span>
+              </a>
+            </div>
+          </div>
+          <div class="prod-meta">
+            <span id="prod-category" class="prod-category"></span>
+            <h2 id="prod-title" class="prod-title"></h2>
+            <p id="prod-description" class="prod-desc"></p>
+            <div class="prod-box">
+              <h4><i class="fa-solid fa-cogs"></i> Especificaciones Técnicas</h4>
+              <p id="prod-specs" class="prod-specs"></p>
+            </div>
+            <div class="prod-box">
+              <h4><i class="fa-solid fa-industry"></i> Aplicaciones y Usos</h4>
+              <ul id="prod-applications-list" class="prod-list"></ul>
+            </div>
+            <div class="prod-box prod-benefits">
+              <h4><i class="fa-solid fa-star"></i> Ventajas HYDRI</h4>
+              <ul id="prod-benefits-list" class="prod-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- WIDGET AGENTE IA HYDRIBOT (INGENIERO PREVENTA SENIOR) -->
+  <!-- ======================================================== -->
+  <div id="hydri-bot-container" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    
+    <!-- Ventana del Chat -->
+    <div id="hydri-bot-window" class="hidden w-[380px] max-w-[calc(100vw-32px)] h-[540px] max-h-[85vh] bg-white rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden mb-3 transition-all duration-300">
+      
+      <!-- Chat Header con Avatar Dual (Idle / Typing) -->
+      <div class="bg-brand-navy p-4 text-white flex items-center justify-between border-b border-brand-teal/30">
+        <div class="flex items-center space-x-3">
+          <div class="relative w-11 h-11 rounded-full overflow-hidden border-2 border-brand-teal/70 bg-slate-900 shrink-0">
+            <!-- Video en reposo (idle: saluda 1 sola vez) -->
+            <video id="avatar-idle" src="avatar-idle.mp4" autoplay loop muted playsinline class="w-full h-full object-cover transition-opacity duration-300 opacity-100"></video>
+            <!-- Video continuo en loop -->
+            <video id="avatar-typing" src="avatar-typing.mp4" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 opacity-0 pointer-events-none hidden"></video>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold flex items-center space-x-1.5">
+              <span>Ing. Rubí</span>
+              <span class="text-[9px] bg-brand-teal/20 text-brand-teal px-1.5 py-0.5 rounded font-semibold uppercase">Preventa Senior &bull; En línea</span>
+            </h3>
+            <p class="text-[11px] text-slate-300">Ingeniería & Dimensionamiento 24/7</p>
+          </div>
+        </div>
+        
+        <div class="flex items-center space-x-1 text-slate-300">
+          <button onclick="resetBotConversation()" title="Limpiar chat" class="p-1.5 hover:text-white rounded-lg transition text-[10px] font-bold whitespace-nowrap">
+            <i class="fa-solid fa-brush text-xs mr-1"></i> Limpiar chat
+          </button>
+          <button onclick="toggleBotWindow()" title="Cerrar" class="p-1.5 hover:text-white rounded-lg transition">
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Area de Mensajes -->
+      <div id="bot-messages" class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-slate-50 text-xs leading-relaxed">
+        <!-- Inyectado por JS -->
+      </div>
+
+      <!-- Indicador Escribiendo... -->
+      <div id="bot-typing" class="hidden px-4 py-2 bg-slate-50 flex items-center space-x-1.5 text-slate-400 text-xs">
+        <span class="text-[10px] font-medium text-slate-500">HydriBot calculando tren de tratamiento</span>
+        <div class="flex space-x-1">
+          <div class="w-1.5 h-1.5 bg-brand-teal rounded-full typing-dot"></div>
+          <div class="w-1.5 h-1.5 bg-brand-teal rounded-full typing-dot"></div>
+          <div class="w-1.5 h-1.5 bg-brand-teal rounded-full typing-dot"></div>
+        </div>
+      </div>
+
+      <!-- Input de Texto -->
+      <div class="p-3 bg-white border-t border-slate-200">
+        <form onsubmit="handleUserChatSubmit(event)" class="flex items-center space-x-2">
+          <input type="text" id="bot-user-input" placeholder="Pregunta sobre MBR, DAF, Ósmosis o NOM-001..." class="flex-1 bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-teal focus:bg-white transition">
+          <button type="submit" class="w-9 h-9 rounded-xl bg-brand-navy hover:bg-slate-900 text-brand-teal flex items-center justify-center font-bold transition shrink-0 shadow-sm">
+            <i class="fa-solid fa-paper-plane text-xs"></i>
+          </button>
+        </form>
+        <div class="flex justify-between items-center text-[9px] text-slate-400 mt-1.5 px-1">
+          <span>HYDRI México &bull; Cobertura Nacional</span>
+          <span class="text-brand-navy font-semibold">+52 (81) 3101-2697</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Botón Disparador Flotante con Avatar Animado -->
+    <button onclick="toggleBotWindow()" class="bg-gradient-to-r from-brand-navy to-brand-dark hover:from-slate-900 hover:to-brand-navy text-white p-2 sm:px-3.5 sm:py-2 rounded-2xl shadow-2xl flex items-center space-x-3 transition transform hover:scale-105 active:scale-95 border-2 border-brand-teal/50">
+      <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-brand-teal shrink-0 relative bg-slate-900 shadow-md">
+        <video id="avatar-idle-btn" src="avatar-idle.mp4" autoplay loop muted playsinline class="w-full h-full object-cover transition-opacity duration-300 opacity-100"></video>
+        <video id="avatar-typing-btn" src="avatar-typing.mp4" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 opacity-0 pointer-events-none hidden"></video>
+        <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 border-2 border-brand-dark rounded-full"></span>
+      </div>
+      <div class="text-left hidden sm:block">
+        <div class="text-xs font-black text-white flex items-center space-x-1">
+          <span>Ing. Rubí</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        </div>
+        <div class="text-[10px] text-brand-teal font-medium">Preventa Senior &bull; En línea</div>
+      </div>
+    </button>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- JAVASCRIPT: CATÁLOGO Y MOTOR INTELIGENTE DE HYDRIBOT -->
+  <!-- ======================================================== -->
+  <script src="base-tecnica-hydri.js"></script>
+  <script>
+    // ========================================================
+    // BASE DE CONOCIMIENTO TÉCNICA HYDRI (única fuente autorizada)
+    // ========================================================
+    function normalizar(t){ return t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim(); }
+    const PALABRAS_VACIAS = new Set(["que","cual","cuales","como","para","con","los","las","sus","del","una","un","de","la","el","en","y","o","a","por","se","sistemas","sistema","equipo","equipos","tecnica","informacion","sobre"]);
+    const PALABRAS_CLAVE = ["mbr","membray","toray","daf","cip","api","osmosis","clarificador","ultrafiltracion","espesador","drive","intercambio","percolador","rapidstream","sanitaria","silos","skid","fisicoquimica","nom-001","nom001","contacto","telefono","whatsapp","email","correo","direccion","precio","costo","cotiz","presupuesto","lps","gpm","caudal"];
+
+    function esPalabraVacia(w){
+      return PALABRAS_VACIAS.has(w);
+    }
+
+    function extraerPalabras(query){
+      const q = normalizar(query);
+      return q.split(/\s+/).filter(w=>w.length>0 && !esPalabraVacia(w));
+    }
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function escapeAttr(s) {
+      return String(s == null ? '' : s).replace(/'/g, "&#39;").replace(/"/g, "&quot;");
+    }
+
+    function buscarBaseTecnica(query){
+      const q = normalizar(query || "");
+
+      const CATALOGO_RESPUESTAS_HYDRI = [
+        { keys: ["mbr","membray","toray","biorreactor"], titulo: "Sistemas MBR HYDRI", resumen: "En nuestros sistemas MBR integramos módulos de membranas planas sumergidas de PVDF sobre soporte PET, tamaño de poro de 0.08 µm, ideales para tratamiento biológico compacto y agua de alta calidad para reúso." },
+        { keys: ["osmosis","inversa","sales","desmineralizada","cip","fresh flush"], titulo: "Ósmosis Inversa Industrial", resumen: "Diseñamos sistemas modulares de Ósmosis Inversa para agua potable o industrial baja en sales (tubería inoxidable / PVC cédula 80, bombeo de alta presión, instrumentación de flujo y pH). Contamos con repuestos como filtros cartucho, membranas y periféricos de lavado CIP y Fresh Flush." },
+        { keys: ["contacto de solidos","clearstream","floculacion","ablandamiento","cal"], titulo: "Clarificadores de Contacto de Sólidos", resumen: "Nuestros Clarificadores de Contacto de Sólidos integran mezcla, floculación, manto de lodos y clarificación en un solo tanque mediante impulsor radial o axial; ideales para ablandamiento con cal en frío, remoción de color, turbidez, metales y pulido terciario." },
+        { keys: ["ultrafiltracion","uf"], titulo: "Ultrafiltración", resumen: "Nuestros sistemas de Ultrafiltración producen agua con muy bajos sólidos suspendidos (ideal como pretratamiento de Ósmosis Inversa), integrando prefiltro de retrolavado automático, válvulas automáticas, control automatizado integrado por HYDRI y sistema de lavado químico CIP." },
+        { keys: ["daf","flotacion"], titulo: "Flotación por Aire Disuelto (DAF)", resumen: "Nuestras Unidades de Flotación por Aire Disuelto (DAF) en configuración circular o rectangular generan microburbujas presurizadas para remover sólidos ligeros y grasas de difícil sedimentación, o espesar lodos antes de su deshidratación." },
+        { keys: ["espesador","relaves","pasta"], titulo: "Espesadores", resumen: "Manejamos Espesadores municipales, industriales, de relaves y de pasta con rastras de piquetes, perfil bajo y drives de alto torque con elevadores para concentrar sólidos antes del deshidratado." },
+        { keys: ["drive","transmision","rastra","retrofit"], titulo: "Drives y Retrofits", resumen: "Fabricamos y suministramos Drives de servicio pesado y alto torque (configuración de flecha o jaula, rodamiento de 4 puntos y medidor de torsión), además de retrofits y reemplazos para equipos de otras marcas." },
+        { keys: ["filtro","presurizado","percolador","intercambio ionico","resina"], titulo: "Filtros e Intercambio Iónico", resumen: "Filtros Presurizados (recipientes a presión bajo estándares de calidad, control automatizado integrado por HYDRI), Filtros Percoladores e Intercambio Iónico con resinas para suavización y desmineralización. Equipo robusto para remoción de sólidos, reducción de turbidez y calidad de agua para procesos industriales." },
+      ];
+
+      for (const entrada of CATALOGO_RESPUESTAS_HYDRI){
+        if (entrada.keys.some(k => q.includes(k))) {
+          return { titulo: entrada.titulo, resumen: entrada.resumen };
+        }
+      }
+
+      const respuestaPorDefecto = {
+        titulo: "Soluciones HYDRI",
+        resumen: "En HYDRI desarrollamos soluciones integrales de tratamiento de agua industrial, municipal y minera: sistemas MBR, Ósmosis Inversa, Ultrafiltración, Clarificadores de Contacto de Sólidos, DAF, Espesadores, Intercambio Iónico y suministro de refacciones/drives. Indícanos qué proceso o equipo necesitas, o completa el formulario de cotización en esta misma página para atenderte."
+      };
+
+      if (q.includes("clarificador")) {
+        return respuestaPorDefecto;
+      }
+      return respuestaPorDefecto;
+    }
+
+    // COMPORTAMIENTO DEL AVATAR:
+    // 1. Saluda una vez y se congela estático al terminar el video.
+    // 2. Solo se anima (avatar-typing) cuando el cliente pregunta o el bot calcula.
+    // 3. Al terminar de responder, regresa y permanece estático.
+    document.addEventListener('DOMContentLoaded', () => {
+      const idleVideos = [document.getElementById('avatar-idle'), document.getElementById('avatar-idle-btn')];
+      idleVideos.forEach(v => {
+        if (v) {
+          v.addEventListener('ended', () => {
+            v.pause(); // Se congela estático en el último fotograma
+          });
+        }
+      });
+      // Reinicio automático al recargar: contenedor vacío, solo mensaje de bienvenida
+      resetBotConversation();
+    });
+
+    // AJUSTE 5: CONTROL DEL MENÚ MÓVIL
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('menuIcon');
+      menu.classList.toggle('hidden');
+      if (menu.classList.contains('hidden')) {
+        icon.className = 'fa-solid fa-bars text-lg text-brand-teal';
+      } else {
+        icon.className = 'fa-solid fa-xmark text-lg text-brand-teal';
+      }
+    }
+
+    // AJUSTE 2 & 3: BASE DE CONOCIMIENTO TÉCNICA CON IMÁGENES REALES Y ARREGLO DE KEYWORDS
+    const HYDRI_EQUIPMENT = [
+      {
+        id: "osmosis-inversa",
+        title: "Sistemas de Ósmosis Inversa Industrial",
+        category: "industrial",
+        tag: "Ósmosis Inversa",
+        image: "https://i0.wp.com/hydri.com.mx/wp-content/uploads/2024/12/OSMOSIS-INVERSA-4-scaled-270x300.jpg",
+        description: "Equipos modulares de alta presión en Acero Inoxidable 304/316 con membranas de poliamida de alto rechazo de sales (>99.5%), sistemas CIP y Fresh Flush integrados. Produce agua desmineralizada para procesos industriales, calderas y torres de enfriamiento.",
+        specs: "Remoción de sales y sólidos disueltos (TDS) >99.5%, conductividad ultra baja, operación continua, skids en Inox 316.",
+        keywords: ["osmosis", "ósmosis", "ro", "sales", "tds", "desalación", "desalinizadora", "conductividad", "alta presion", "membranas"],
+        applications: ["Alimentación de calderas de vapor", "Torre de enfriamiento", "Procesos farmacéuticos y cosmética", "Alimentos y bebidas", "Electrónica y semiconductores", "Lavado de piezas y recirculación"],
+        benefits: ["Rechazo de sales >99.5% con membranas de poliamida", "Skids modulares en Acero Inoxidable 304/316", "Sistema CIP y Fresh Flush integrados", "Operación continua con bajo consumo energético", "Fabricación e instalación en Monterrey con cobertura nacional"]
+      },
+      {
+        id: "suavizadores",
+        title: "Suavizadores e Intercambio Iónico",
+        category: "industrial",
+        tag: "Suavizadores",
+        image: "https://i0.wp.com/hydri.com.mx/wp-content/uploads/2025/02/filtros-1-270x300.jpg",
+        description: "Suavizadores Dúplex y Tríplex con resinas catiónicas de alta capacidad para eliminar dureza (calcio y magnesio) y evitar sarro. Desmineralizadores de lecho mixto para calderas de vapor de alta presión.",
+        specs: "Válvulas automáticas electromecánicas, tanques bridados, regeneración en contracorriente, dureza cero.",
+        keywords: ["suavizador", "suavizadores", "intercambio ionico", "intercambio iónico", "dureza", "sarro", "resina", "resinas", "desmineralizador", "calderas", "calcio", "magnesio"],
+        applications: ["Protección de calderas de vapor", "Torres de enfriamiento", "Plantas de proceso industrial", "Lavanderías industriales", "Sistemas de riego y calderas de agua caliente"],
+        benefits: ["Eliminación completa de dureza y sarro", "Configuración Dúplex/Tríplex para servicio continuo", "Resinas catiónicas de alta capacidad", "Válvulas automáticas electromecánicas", "Regeneración en contracorriente optimizada"]
+      },
+      {
+        id: "filtracion",
+        title: "Filtración Multimedia y Ultrafiltración",
+        category: "industrial",
+        tag: "Filtración",
+        image: "https://i0.wp.com/hydri.com.mx/wp-content/uploads/2025/03/ULTRAFILTRACION-scaled.jpeg",
+        description: "Sistemas de filtración multimedia y barrera física de 0.02 micras (UF) para remoción de coloides, turbidez, bacterias y virus. Pretratamiento crítico antes de ósmosis inversa para alargar vida útil de membranas.",
+        specs: "Retención absoluta de sólidos coloidales, retrolavado automático, dosificación química CEB, fibra hueca.",
+        keywords: ["filtracion", "filtración", "multimedia", "ultrafiltracion", "ultrafiltración", "uf", "coloides", "turbidez", "retrolavado", "pretratamiento", "virus", "bacterias", "fibra hueca"],
+        applications: ["Pretratamiento previo a ósmosis inversa", "Producción de agua potable municipal", "Procesos de alimentos y bebidas", "Remoción de turbidez y coloides", "Desinfección física sin químicos"],
+        benefits: ["Barrera física de 0.02 micras (UF)", "Retención de bacterias y virus", "Retrolavado automático para bajo mantenimiento", "Protege membranas de ósmosis inversa", "Huella compacta y modular"]
+      },
+      {
+        id: "hidroneumaticos",
+        title: "Sistemas Hidroneumáticos de Presurización",
+        category: "industrial",
+        tag: "Hidroneumáticos",
+        image: "https://hydri.com.mx/wp-content/uploads/2024/12/ESPESADORES-1.jpeg",
+        description: "Equipos hidroneumáticos para presurización y bombeo de agua en edificios, parques industriales y procesos. Mantienen presión constante en la red de distribución con tanques a presión y comandos automáticos.",
+        specs: "Bombas multietapa, tanque presurizador, membrana de butilo, comandos automáticos, arranque suave, control de presión.",
+        keywords: ["hidroneumatico", "hidroneumático", "hidroneumáticos", "presurizacion", "presurización", "bomba", "tanque presurizador", "presión constante", "red de distribución"],
+        applications: ["Edificios corporativos y departamentos", "Parques industriales y naves", "Hoteles y centros comerciales", "Plantas de tratamiento de agua", "Riego y redes contra incendio"],
+        benefits: ["Presión constante en toda la red de distribución", "Arranque suave y control automático de presión", "Tanque presurizador con membrana de butilo", "Bombas multietapa de alto rendimiento", "Fabricación local con servicio técnico en Monterrey"]
+      },
+      {
+        id: "unidades-daf",
+        title: "Flotación por Aire Disuelto (DAF)",
+        category: "industrial",
+        tag: "Fisicoquímica",
+        image: "https://hydri.com.mx/wp-content/uploads/2024/12/ESPESADORES-1.jpeg",
+        description: "Remoción acelerada de más del 95% de grasas, aceites y DBO particulada mediante microburbujas de 20-40 micras. Fabricación en acero al carbón epóxico o inoxidable.",
+        specs: "Ideal para rastro, alimentos, petroquímica, automotriz y efluentes con emulsiones.",
+        keywords: ["daf", "grasas", "aceites", "flotacion", "flotación", "microburbujas", "aire disuelto", "emulsiones", "rastro", "lacteos", "aceite"],
+        applications: ["Rastros y mataderos", "Industria láctea y alimenticia", "Petroquímica y automotriz", "Tratamiento de efluentes con grasas y aceites", "Pretratamiento antes de descarga"],
+        benefits: ["Remueve >95% de grasas, aceites y DBO", "Microburbujas de 20-40 micras", "Acero al carbón epóxico o inoxidable", "Compacto y de fácil operación", "Cumple límites de descarga NOM-001"]
+      },
+      {
+        id: "mbr",
+        title: "Biorreactores de Membrana (MBR)",
+        category: "industrial",
+        tag: "NOM-001 / Reúso",
+        image: "https://i0.wp.com/hydri.com.mx/wp-content/uploads/2024/12/MBR-1.jpeg",
+        description: "Combinación de proceso biológico aerobio con ultrafiltración por membranas de fibra hueca o placa plana. Produce agua libre de patógenos y turbidez para reúso directo.",
+        specs: "Cumple 100% NOM-001 y NOM-003. Huella física reducida hasta un 70%.",
+        keywords: ["mbr", "biorreactor", "membrana", "membranas", "biologico", "biológico", "reuso", "reúso", "patogenos", "toxicidad", "dqo"],
+        applications: ["Plantas de tratamiento municipal e industrial", "Reúso de aguas tratadas", "Desarrollos habitacionales y campamentos", "Hoteles y parques industriales", "Descarga a cuerpo receptor bajo NOM-001"],
+        benefits: ["Agua libre de patógenos y sin turbidez", "Cumple NOM-001 y NOM-003 al 100%", "Reduce huella física hasta 70%", "Ideal para reúso directo", "Operación automatizada y compacta"]
+      },
+      {
+        id: "clarificadores",
+        title: "Clarificadores de Placas Lamelares y Succión",
+        category: "municipal",
+        tag: "Decantación",
+        image: "https://i0.wp.com/hydri.com.mx/wp-content/uploads/2024/12/fisicoquimica_2.jpeg",
+        description: "Mecanismos de sedimentación acelerada en módulos inclinados que ahorran hasta 80% de área en planta. Opciones de cabezal de succión hidrostática y cuchillas en espiral.",
+        specs: "Clarificación de agua potable, recirculación de lodos y decantación primaria/secundaria.",
+        keywords: ["clarificador", "clarificadores", "lamelar", "lamelares", "placas inclinadas", "sedimentador", "sedimentacion", "succion", "succión", "espiral", "decantador"],
+        applications: ["Plantas de agua potable municipal", "Decantación primaria y secundaria", "Recirculación de lodos", "Tratamiento físico-químico", "Aclaración de aguas superficiales"],
+        benefits: ["Ahorra hasta 80% de área en planta", "Módulos inclinados de alta eficiencia", "Cabezal de succión hidrostática", "Cuchillas en espiral para recolección", "Diseño compacto y robusto"]
+      },
+      {
+        id: "paquete-sanitaria",
+        title: "Plantas Paquete Sanitarias Modulares",
+        category: "municipal",
+        tag: "Plug & Play",
+        image: "https://i0.wp.com/hydri.com.mx/wp-content/uploads/2024/12/PAQUETE-SANITARIA-1.jpg",
+        description: "Sistemas modulares compactos llave en mano para parques industriales, hoteles, campamentos mineros y desarrollos habitacionales con entrega rápida y bajo mantenimiento.",
+        specs: "Proceso de lodos activados por aireación extendida o MBR. Certificación de descarga limpia.",
+        keywords: ["paquete", "sanitaria", "planta paquete", "campamentos", "hoteles", "fraccionamientos", "parques industriales", "aguas negras", "modulares", "aireacion extendida"],
+        applications: ["Parques industriales y naves", "Hoteles y desarrollos habitacionales", "Campamentos mineros", "Fraccionamientos y zonas residenciales", "Instalaciones temporales y de obra"],
+        benefits: ["Sistema llave en mano y modular", "Entrega rápida y bajo mantenimiento", "Lodos activados o tecnología MBR", "Certificación de descarga limpia", "Fácil transporte e instalación en sitio"]
+      },
+      {
+        id: "espesadores",
+        title: "Espesadores de Lodos y Drives Pesados",
+        category: "mineria",
+        tag: "Deshidratado & Jales",
+        image: "https://hydri.com.mx/wp-content/uploads/2024/12/ESPESADORES-1.jpeg",
+        description: "Mecanismos de concentración de fangos por gravedad con rastras reforzadas y unidades motrices (Drives) con control de sobreesfuerzo de torque para minería y siderurgia.",
+        specs: "Concentración de pulpas, espesamiento de pasta y deshidratado mecánico de lodos.",
+        keywords: ["espesador", "espesadores", "drives", "lodos", "fangos", "jales", "pasta", "torque", "mineria", "minería", "deshidratado", "rastras"],
+        applications: ["Plantas mineras y siderúrgicas", "Espesamiento de jales y pulpas", "Deshidratado mecánico de lodos", "Recuperación de agua en sitio", "Tratamiento de relaves"],
+        benefits: ["Concentración de fangos por gravedad", "Rastras reforzadas para servicio pesado", "Drives con control de sobreesfuerzo de torque", "Recupera más del 80% del agua", "Diseñado para minería y siderurgia"]
+      },
+      {
+        id: "silos-cal",
+        title: "Silos de Cal y Dosificación de Sólidos",
+        category: "mineria",
+        tag: "Química & pH",
+        image: "https://i0.wp.com/hydri.com.mx/wp-content/uploads/2024/12/silo_de_cal_1.png",
+        description: "Silos herméticos de almacenamiento con fondo fluidizado, rompebóvedas, transportadores sinfín y tanques de apagado para preparación automática de lechada de cal.",
+        specs: "Neutralización masiva de drenaje ácido de mina (AMD) e higienización bajo NOM-004.",
+        keywords: ["silo", "silos", "cal", "lechada", "neutralizacion", "neutralización", "ph", "solidos", "sólidos", "dosificacion", "dosificación", "nom-004"],
+        applications: ["Neutralización de drenaje ácido de mina (AMD)", "Higienización de lodos y fangos", "Ajuste de pH en procesos industriales", "Preparación automática de lechada de cal", "Plantas de tratamiento minero"],
+        benefits: ["Almacenamiento hermético con fondo fluidizado", "Rompebóvedas y transportadores sinfín", "Preparación automática de lechada de cal", "Neutralización masiva de drenaje ácido", "Cumple NOM-004"]
+      }
+    ];
+
+    // ========================================================
+    // BASE DE CONOCIMIENTO REAL DE HYDRI (fuente: hydri.com.mx)
+    // ========================================================
+    const HYDRI_KNOWLEDGE = {
+      empresa: {
+        nombre: "HYDRI",
+        descripcion: "Empresa mexicana con más de 20 años de experiencia en el diseño, fabricación y desarrollo de equipos para el tratamiento de agua, aplicando tecnologías modernas y eficientes para resolver las necesidades de sus clientes.",
+        eslogan: "Soluciones Integrales para el Tratamiento de Agua",
+        valores: ["Asesoría con personal experto", "Tecnología e innovación", "Responsabilidad ambiental", "Fabricación y desarrollo de equipos", "Compromiso con la calidad y el medio ambiente"]
+      },
+      contacto: {
+        telefono: "+52 81 3101 2697",
+        whatsapp: "https://wa.me/528131012697",
+        email: "ventas@hydri.com.mx",
+        direccion: "Av. Eugenio Garza Sada # 3820, Piso 8 Oficina 803, Col. Mas Palomas, Monterrey, Nuevo León, C.P. 64780, México."
+      },
+      mercados: {
+        industrial: {
+          nombre: "Sector Industrial",
+          subtipos: ["Agua de proceso", "Agua recirculada", "Agua residual"],
+          productos: ["Osmosis Inversa", "Fisicoquímica", "MBR", "Paquete Sanitaria", "Filtros presurizados", "Silos de Cal", "Skid de cabezales", "Ultrafiltración", "Intercambio Iónico", "Clarificadores", "Drives", "Espesadores", "Separadores de agua y aceite API"]
+        },
+        municipal: {
+          nombre: "Sector Municipal",
+          subtipos: ["Agua potable", "Agua sanitaria", "Terciario sanitario"],
+          productos: ["Osmosis Inversa", "Fisicoquímica", "MBR", "Paquete Sanitaria", "Filtros presurizados", "Silos de Cal", "Skid de cabezales", "Ultrafiltración", "Intercambio Iónico", "Clarificadores", "Filtros Percoladores"]
+        },
+        minería: {
+          nombre: "Sector Minería",
+          productos: ["Clarificadores", "Deshidratado de lodos", "Drives alto torque", "Espesadores de pasta"]
+        }
+      },
+      nom001: {
+        nombre: "NOM-001-SEMARNAT-2021",
+        descripcion: "Norma Oficial Mexicana que establece los límites máximos permisibles de contaminantes en las descargas de aguas residuales a cuerpos de agua nacionales. Parámetros regulados incluyen Toxicidad Aguda, DQO, Nitrógeno Total, Fósforo, Grasas y Aceites, y Sólidos Suspendidos (SST).",
+        solucion: "HYDRI ofrece sistemas DAF y MBR diseñados para eliminar la toxicidad aguda (UT), reducir DQO y grasas por debajo de los límites federales de descarga, garantizando cumplimiento ante CONAGUA y SEMARNAT."
+      },
+      productos: [
+        {
+          id: "osmosis-inversa",
+          nombre: "Ósmosis Inversa",
+          descripcion: "Sistema de membranas de poliamida de alto rechazo de sales (>99.5%) para producir agua desmineralizada. Skids modulares en Acero Inoxidable 304/316 con sistemas CIP y Fresh Flush integrados.",
+          categoria: "industrial",
+          aplicaciones: ["Alimentación de calderas de vapor", "Torre de enfriamiento", "Procesos farmacéuticos y cosmética", "Alimentos y bebidas", "Electrónica y semiconductores", "Lavado de piezas y recirculación"],
+          ventajas: ["Rechazo de sales >99.5%", "Conductividad ultra baja", "Operación continua", "Skids en Inox 316", "Sistema CIP y Fresh Flush integrados"]
+        },
+        {
+          id: "fisicoquimica",
+          nombre: "Fisicoquímica",
+          descripcion: "Proceso de tratamiento físico-químico para reducción de sólidos disueltos inorgánicos, ideal para efluentes industriales complejos.",
+          categoria: "industrial",
+          aplicaciones: ["Tratamiento de efluentes industriales", "Reducción de sólidos disueltos", "Pretratamiento antes de descarga"],
+          ventajas: ["Tecnología física-química avanzada", "Reducción de contaminantes inorgánicos", "Cumple límites de descarga"]
+        },
+        {
+          id: "mbr",
+          nombre: "MBR (Biorreactor de Membrana)",
+          descripcion: "Combinación de proceso biológico aerobio con ultrafiltración por membranas. Produce agua libre de patógenos y turbidez para reúso directo. Cumple 100% NOM-001 y NOM-003.",
+          categoria: "industrial",
+          aplicaciones: ["Plantas de tratamiento municipal e industrial", "Reúso de aguas tratadas", "Descarga a cuerpo receptor bajo NOM-001"],
+          ventajas: ["Agua libre de patógenos y sin turbidez", "Cumple NOM-001 y NOM-003", "Huella física reducida hasta 70%"]
+        },
+        {
+          id: "paquete-sanitaria",
+          nombre: "Planta Paquete Sanitaria",
+          descripcion: "Sistema modular compacto llave en mano para parques industriales, hoteles, campamentos mineros y desarrollos habitacionales con entrega rápida y bajo mantenimiento.",
+          categoria: "municipal",
+          aplicaciones: ["Parques industriales", "Hoteles", "Campamentos mineros", "Desarrollos habitacionales", "Fraccionamientos"],
+          ventajas: ["Llave en mano y modular", "Entrega rápida", "Bajo mantenimiento", "Lodos activados o tecnología MBR"]
+        },
+        {
+          id: "filtros-presurizados",
+          nombre: "Filtros Presurizados",
+          descripcion: "Filtración presurizada por medios granulares para remoción de turbidez y sólidos suspendidos en agua de proceso, recirculada, residual, potable y terciario sanitario.",
+          categoria: "industrial",
+          aplicaciones: ["Filtración de agua de proceso", "Remoción de turbidez y sólidos suspendidos", "Pretratamiento para ósmosis inversa"],
+          ventajas: ["Filtración por medios granulares", "Versátil para múltiples aguas", "Diseño presurizado robusto"]
+        },
+        {
+          id: "silos-cal",
+          nombre: "Silos de Cal y otros sólidos",
+          descripcion: "Silos herméticos de almacenamiento con fondo fluidizado, rompebóvedas, transportadores sinfín y tanques de apagado para preparación automática de lechada de cal. Neutralización de drenaje ácido de mina (AMD) e higienización bajo NOM-004.",
+          categoria: "minería",
+          aplicaciones: ["Neutralización de drenaje ácido de mina (AMD)", "Higienización de lodos", "Ajuste de pH en procesos industriales"],
+          ventajas: ["Almacenamiento hermético", "Preparación automática de lechada de cal", "Cumple NOM-004"]
+        },
+        {
+          id: "skid-cabezales",
+          nombre: "Skid de cabezales",
+          descripcion: "Sistema modular integrado de cabezales para control y operación de procesos de tratamiento de agua.",
+          categoria: "industrial",
+          aplicaciones: ["Control de procesos de tratamiento", "Operación integrada de equipos"],
+          ventajas: ["Sistema modular integrado", "Operación centralizada", "Fácil instalación"]
+        },
+        {
+          id: "ultrafiltracion",
+          nombre: "Ultrafiltración",
+          descripcion: "Barrera física de 0.02 micras para remoción de coloides, turbidez, bacterias y virus. Se utiliza como pretratamiento crítico antes de ósmosis inversa para alargar vida útil de membranas.",
+          categoria: "industrial",
+          aplicaciones: ["Pretratamiento previo a ósmosis inversa", "Producción de agua potable", "Remoción de coloides y turbidez", "Desinfección física sin químicos"],
+          ventajas: ["Barrera física de 0.02 micras", "Retención de bacterias y virus", "Retrolavado automático", "Protege membranas de ósmosis inversa"]
+        },
+        {
+          id: "intercambio-ionico",
+          nombre: "Intercambio Iónico",
+          descripcion: "Suavizadores Dúplex y Tríplex con resinas catiónicas de alta capacidad para dureza cero, y desmineralizadores de lecho mixto para calderas de vapor de alta presión.",
+          categoria: "industrial",
+          aplicaciones: ["Protección de calderas de vapor", "Torres de enfriamiento", "Plantas de proceso industrial", "Eliminación de dureza y sarro"],
+          ventajas: ["Dureza cero", "Resinas catiónicas de alta capacidad", "Configuración Dúplex/Tríplex", "Regeneración en contracorriente"]
+        },
+        {
+          id: "clarificadores",
+          nombre: "Clarificadores",
+          descripcion: "Mecanismos de sedimentación acelerada en módulos inclinados (placas lamelares), cuchillas en espiral, cabezal de succión, rectangular y contacto de sólidos. Ahorran hasta 80% de área en planta.",
+          categoria: "municipal",
+          aplicaciones: ["Plantas de agua potable", "Decantación primaria y secundaria", "Recirculación de lodos", "Tratamiento físico-químico"],
+          ventajas: ["Ahorra hasta 80% de área", "Módulos inclinados de alta eficiencia", "Diseño compacto y robusto"]
+        },
+        {
+          id: "drives",
+          nombre: "Drives (Unidades Motrices)",
+          descripcion: "Unidades motrices de alto torque para servicio pesado en aplicaciones mineras y siderúrgicas, con control de sobreesfuerzo de torque.",
+          categoria: "minería",
+          aplicaciones: ["Espesadores de pasta", "Minería y siderurgia", "Servicio pesado"],
+          ventajas: ["Alto torque para servicio pesado", "Control de sobreesfuerzo", "Aplicaciones mineras"]
+        },
+        {
+          id: "espesadores",
+          nombre: "Espesadores",
+          descripcion: "Mecanismos de concentración de fangos por gravedad con rastras reforzadas y drives de alto torque para minería y siderurgia.",
+          categoria: "minería",
+          aplicaciones: ["Espesamiento de jales y pulpas", "Concentración de fangos", "Recuperación de agua en sitio"],
+          ventajas: ["Concentración por gravedad", "Rastras reforzadas", "Recupera más del 80% del agua"]
+        },
+        {
+          id: "daf",
+          nombre: "Unidades de Flotación por Aire Disuelto (DAF)",
+          descripcion: "Remoción acelerada de más del 95% de grasas, aceites y DBO particulada mediante microburbujas de 20-40 micras. Fabricación en acero al carbón epóxico o inoxidable.",
+          categoria: "industrial",
+          aplicaciones: ["Rastros y mataderos", "Industria láctea y alimenticia", "Petroquímica y automotriz", "Efluentes con grasas y aceites"],
+          ventajas: ["Remueve >95% de grasas, aceites y DBO", "Microburbujas de 20-40 micras", "Cumple límites de descarga NOM-001"]
+        },
+        {
+          id: "rapidstream",
+          nombre: "Rapidstream",
+          descripcion: "Sistema de tratamiento de agua de flujo rápido para aplicaciones industriales y municipales que requieren capacidad de procesamiento elevada.",
+          categoria: "industrial",
+          aplicaciones: ["Tratamiento de alto caudal", "Aplicaciones industriales y municipales"],
+          ventajas: ["Alto caudal de procesamiento", "Sistema de flujo rápido", "Versátil para múltiples sectores"]
+        },
+        {
+          id: "separadores-api",
+          nombre: "Separadores de agua y aceite API (Petróleo)",
+          descripcion: "Separadores diseñados conforme a estándares API para separación de agua y aceite en aplicaciones petroleras.",
+          categoria: "industrial",
+          aplicaciones: ["Industria petrolera", "Separación agua-aceite", "Efluentes de refinería"],
+          ventajas: ["Estándares API", "Separación eficiente agua-aceite", "Aplicaciones petroleras"]
+        }
+      ],
+      servicios: [
+        "Diseño e ingeniería de plantas de tratamiento de agua",
+        "Fabricación de equipos en Acero Inoxidable 304/316",
+        "Puesta en marcha en sitio",
+        "Mantenimiento y soporte técnico",
+        "Asesoría en cumplimiento NOM-001-SEMARNAT-2021",
+        "Pruebas de jarras en laboratorio",
+        "Automatización PLC / SCADA",
+        "Sistemas CIP integrados"
+      ]
+    };
+
+    // RENDERIZADO DEL CATÁLOGO (soporta HYDRI_EQUIPMENT y CAT_ING_DATOS / 26 equipos)
+    function renderCatalogGrid(items) {
+      const container = document.getElementById('catalogGrid');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const datos = items || (typeof CAT_ING_DATOS !== 'undefined' && CAT_ING_DATOS.length > 0 ? CAT_ING_DATOS : (typeof HYDRI_EQUIPMENT !== 'undefined' ? HYDRI_EQUIPMENT : []));
+      if (!datos || datos.length === 0) {
+        container.innerHTML = '<p class="text-slate-500 text-center col-span-full">No se encontraron equipos.</p>';
+        return;
+      }
+
+      datos.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "card-unified overflow-hidden flex flex-col justify-between reveal";
+
+        // Soportar ambos esquemas de datos
+        const id = item.id || 'equipo';
+        const title = item.title || item.titulo || 'Equipo HYDRI';
+        const description = item.description || item.descripcion || '';
+        const specs = item.specs || item.sector || '';
+        const image = item.image || 'https://hydri.com.mx/wp-content/uploads/2024/12/ESPESADORES-1.jpeg';
+
+        const badgeMap = {
+          "osmosis-inversa": "os", "suavizadores": "suav", "filtracion": "suav",
+          "hidroneumaticos": "hidro", "unidades-daf": "os", "mbr": "plant",
+          "clarificadores": "plant", "paquete-sanitaria": "plant",
+          "espesadores": "hidro", "silos-cal": "nom"
+        };
+        const bClass = badgeMap[id] || "os";
+        const bLabel = { os: "Ósmosis Inversa", suav: "Suavizadores", plant: "Planta Tratadora", hidro: "Hidroneumático", nom: "NOM-001" }[bClass];
+        const bIcon = { os: "fa-filter", suav: "fa-water", plant: "fa-industry", hidro: "fa-tint", nom: "fa-shield-halved" }[bClass];
+
+        card.innerHTML = `
+          <div>
+            <div class="h-48 relative overflow-hidden bg-slate-900">
+              <img src="${escapeHtml(image)}" alt="${escapeHtml(title)}" class="w-full h-full object-cover object-center" onerror="this.src='https://hydri.com.mx/wp-content/uploads/2024/12/ESPESADORES-1.jpeg'">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <span class="absolute top-4 left-4 badge-soft ${bClass}">
+                <i class="fa-solid ${bIcon}"></i> ${bLabel}
+              </span>
+            </div>
+            <div class="p-6">
+              <h3 class="card-title text-lg font-bold font-display mb-2 leading-snug">${escapeHtml(title)}</h3>
+              <p class="card-text text-xs leading-relaxed mb-4">${escapeHtml(description)}</p>
+              <div class="p-2.5 rounded-xl border border-slate-700 text-[11px] card-text bg-slate-800/60">
+                <i class="fa-solid fa-circle-check text-cyan-300 mr-1"></i> ${escapeHtml(specs)}
+              </div>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <button onclick="openProductInfo('${escapeAttr(id)}')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs transition flex items-center justify-center space-x-2 border border-slate-600 shadow-sm">
+              <i class="fa-solid fa-calculator text-cyan-300"></i>
+              <span>Ver información del equipo</span>
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // AJUSTE 1: RECIBE btnElement DIRECTAMENTE (SIN DEPENDER DE event.target GLOBAL)
+    function filterCatalog(category, btnElement) {
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-brand-navy', 'text-white');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      
+      if (btnElement) {
+        btnElement.classList.remove('bg-slate-100', 'text-slate-700');
+        btnElement.classList.add('active', 'bg-brand-navy', 'text-white');
+      }
+
+      const datos = (typeof CAT_ING_DATOS !== 'undefined' && CAT_ING_DATOS.length > 0) ? CAT_ING_DATOS : (typeof HYDRI_EQUIPMENT !== 'undefined' ? HYDRI_EQUIPMENT : []);
+
+      if (!datos || datos.length === 0) {
+        renderCatalogGrid([]);
+        return;
+      }
+
+      if (category === 'todos') {
+        renderCatalogGrid(datos);
+      } else {
+        const catNorm = normalizarTexto(category);
+        const filtered = datos.filter(item => {
+          const hay = normalizarTexto(
+            (item.sector || '') + ' ' +
+            (item.titulo || item.title || '') + ' ' +
+            (item.descripcion || item.description || '') + ' ' +
+            (item.descripcionCompleta || '') + ' ' +
+            (item.aplicaciones ? item.aplicaciones.join(' ') : '')
+          );
+          return hay.includes(catNorm);
+        });
+        renderCatalogGrid(filtered.length > 0 ? filtered : datos);
+      }
+    }
+
+    function openProductInfo(id) {
+      const item = HYDRI_EQUIPMENT.find(p => p.id === id);
+      if (!item) return;
+      const modal = document.getElementById('product-info-modal');
+      document.getElementById('prod-image').src = item.image;
+      document.getElementById('prod-image').alt = item.title;
+      document.getElementById('prod-tag').textContent = item.tag;
+      document.getElementById('prod-category').textContent = item.category;
+      document.getElementById('prod-title').textContent = item.title;
+      document.getElementById('prod-description').textContent = item.description;
+      document.getElementById('prod-specs').textContent = item.specs;
+      document.getElementById('prod-cotizar').onclick = () => { closeProductInfo(); startBotWizard(); };
+      const apps = document.getElementById('prod-applications-list');
+      apps.innerHTML = (item.applications || []).map(a => `<li><span>${a}</span></li>`).join('');
+      const bens = document.getElementById('prod-benefits-list');
+      bens.innerHTML = (item.benefits || []).map(b => `<li><span>${b}</span></li>`).join('');
+      modal.classList.remove('hidden');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+
+      // Reiniciar scroll al abrir el modal
+      setTimeout(() => {
+        const panel = document.querySelector('.prod-panel');
+        const body = document.querySelector('.prod-body');
+        if (panel) panel.scrollTop = 0;
+        if (body) body.scrollTop = 0;
+      }, 50);
+    }
+
+    function closeProductInfo() {
+      const modal = document.getElementById('product-info-modal');
+      modal.classList.remove('open');
+      setTimeout(() => { modal.classList.add('hidden'); }, 300);
+      document.body.style.overflow = '';
+    }
+
+    // Cerrar modal con tecla ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProductInfo();
+    });
+
+    // Inicializar catálogo al cargar
+    // Se renderizan los 26 equipos de CAT_ING_DATOS al finalizar la carga del segundo script;
+    // mientras tanto se muestra HYDRI_EQUIPMENT como fallback inmediato.
+    renderCatalogGrid();
+
+    // ========================================================
+    // MOTOR DE INTELIGENCIA PREVENTA: HYDRIBOT WIZARD B2B
+    // ========================================================
+    let botOpen = false;
+    let wizard = {
+      active: false,
+      step: 0,
+      sectorOrSource: "",
+      problemOrGoal: "",
+      flow: "",
+      contactName: "",
+      companyName: "",
+      phone: ""
+    };
+
+    function toggleBotWindow() {
+      botOpen = !botOpen;
+      const win = document.getElementById('hydri-bot-window');
+      if (botOpen) {
+        win.classList.remove('hidden');
+        if (document.getElementById('bot-messages').children.length === 0) {
+          showInitialBotGreeting();
+        }
+      } else {
+        win.classList.add('hidden');
+      }
+    }
+
+    function openBotModal() {
+      if (!botOpen) toggleBotWindow();
+    }
+
+    function startBotWizard() {
+      openBotModal();
+      initWizardStep1();
+    }
+
+    function openBotWithContext(equipmentName) {
+      openBotModal();
+      wizard.active = false;
+      appendUserMsg(`Me interesa cotizar información técnica sobre: ${equipmentName}`);
+      
+      showBotTyping(true);
+      setTimeout(() => {
+        showBotTyping(false);
+        appendBotMsg(`
+          <p class="font-bold text-slate-900 text-xs">Excelente elección técnica: <strong>${equipmentName}</strong>.</p>
+          <p class="text-slate-600 mt-1">En HYDRI diseñamos y fabricamos estos sistemas a la medida exacta de tu planta en Monterrey y toda la república.</p>
+          <p class="font-semibold text-brand-navy mt-2">¿Deseas dimensionar preliminarmente este equipo para tu caudal y efluente?</p>
+          <div class="flex flex-col gap-1.5 pt-2">
+            <button onclick="initWizardStep1()" class="text-left bg-white hover:bg-brand-teal/10 hover:border-brand-teal p-2 rounded-xl border border-slate-200 text-slate-800 font-bold text-xs flex items-center justify-between">
+              <span>⚡ Sí, dimensionar en 1 minuto</span>
+              <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+            </button>
+            <button onclick="requestDirectEngineerPhone()" class="text-left bg-white hover:bg-brand-teal/10 hover:border-brand-teal p-2 rounded-xl border border-slate-200 text-slate-800 font-bold text-xs flex items-center justify-between">
+              <span>📞 Hablar directo con un Ingeniero</span>
+              <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+            </button>
+          </div>
+        `);
+      }, 600);
+    }
+
+    function appendUserMsg(text) {
+      const box = document.getElementById('bot-messages');
+      const div = document.createElement('div');
+      div.className = "flex justify-end";
+      div.innerHTML = `
+        <div class="bg-brand-navy text-white px-3.5 py-2.5 rounded-2xl rounded-tr-none text-xs font-medium max-w-[85%] shadow-xs">
+          ${text}
+        </div>
+      `;
+      box.appendChild(div);
+      scrollBotBottom();
+    }
+
+    function appendBotMsg(html) {
+      const box = document.getElementById('bot-messages');
+      const div = document.createElement('div');
+      div.className = "flex items-start space-x-2";
+      div.innerHTML = `
+        <div class="w-7 h-7 rounded-xl bg-brand-navy text-brand-teal flex items-center justify-center text-xs shrink-0 mt-0.5 shadow-xs">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div class="bg-white p-3 rounded-2xl rounded-tl-none border border-slate-200 shadow-xs text-slate-700 max-w-[88%] text-xs space-y-1.5 leading-relaxed">
+          ${html}
+        </div>
+      `;
+      box.appendChild(div);
+      scrollBotBottom();
+    }
+
+    function showBotTyping(show) {
+      const typingEl = document.getElementById('bot-typing');
+      const idleVideo = document.getElementById('avatar-idle');
+      const typingVideo = document.getElementById('avatar-typing');
+      const idleBtn = document.getElementById('avatar-idle-btn');
+      const typingBtn = document.getElementById('avatar-typing-btn');
+
+      if (show) {
+        typingEl.classList.remove('hidden');
+        
+        // Se activa la animación de escritura en el chat y en el botón flotante
+        [ [idleVideo, typingVideo], [idleBtn, typingBtn] ].forEach(([iV, tV]) => {
+          if (tV && iV) {
+            tV.classList.remove('hidden');
+            tV.play();
+            setTimeout(() => {
+              iV.classList.add('opacity-0');
+              tV.classList.remove('opacity-0');
+            }, 10);
+          }
+        });
+
+        scrollBotBottom();
+      } else {
+        typingEl.classList.add('hidden');
+        
+        // Termina de responder: Regresa suavemente a la imagen estática en reposo
+        [ [idleVideo, typingVideo], [idleBtn, typingBtn] ].forEach(([iV, tV]) => {
+          if (tV && iV) {
+            iV.classList.remove('opacity-0');
+            tV.classList.add('opacity-0');
+            setTimeout(() => {
+              tV.pause();
+              tV.classList.add('hidden');
+              iV.pause(); // Permanece estático
+            }, 300);
+          }
+        });
+      }
+    }
+
+    function scrollBotBottom() {
+      const box = document.getElementById('bot-messages');
+      setTimeout(() => { box.scrollTop = box.scrollHeight; }, 50);
+    }
+
+    function showInitialBotGreeting() {
+      appendBotMsg(`
+        <p class="font-bold text-slate-900 text-xs">¡Hola! Bienvenido al departamento técnico de HYDRI 💧</p>
+        <p class="text-slate-600">Soy tu asistente de ingeniería preventiva. Puedo calcular el tren de tratamiento óptimo para tu planta o resolver dudas de la <strong>NOM-001-SEMARNAT-2021</strong>.</p>
+        <p class="font-semibold text-brand-navy pt-1">¿Cómo podemos apoyar tu proyecto hoy?</p>
+        
+        <div class="flex flex-col gap-1.5 pt-2" id="initialBotOptions">
+          <button onclick="initWizardStep1()" class="text-left bg-slate-50 hover:bg-brand-teal/10 hover:border-brand-teal p-2.5 rounded-xl border border-slate-200 text-slate-800 font-bold text-xs flex items-center justify-between transition">
+            <span>⚙️ <strong>Dimensionar Planta / Cotizar Tren de Tratamiento</strong></span>
+            <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+          </button>
+          <button onclick="askBotPreset('NOM-001')" class="text-left bg-slate-50 hover:bg-brand-teal/10 hover:border-brand-teal p-2.5 rounded-xl border border-slate-200 text-slate-800 font-bold text-xs flex items-center justify-between transition">
+            <span>🛡️ <strong>Cumplimiento NOM-001-SEMARNAT-2021</strong></span>
+            <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+          </button>
+          <button onclick="askBotPreset('DAF')" class="text-left bg-slate-50 hover:bg-brand-teal/10 hover:border-brand-teal p-2.5 rounded-xl border border-slate-200 text-slate-800 font-bold text-xs flex items-center justify-between transition">
+            <span>🧪 <strong>Flotación DAF (Grasas y Aceites)</strong></span>
+            <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+          </button>
+          <button onclick="requestDirectEngineerPhone()" class="text-left bg-slate-50 hover:bg-brand-teal/10 hover:border-brand-teal p-2.5 rounded-xl border border-slate-200 text-slate-800 font-bold text-xs flex items-center justify-between transition">
+            <span>📞 <strong>Hablar con un Ingeniero (Atención Nacional)</strong></span>
+            <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+          </button>
+        </div>
+      `);
+    }
+
+    // ========================================================
+    // WIZARD INTELIGENTE EN 3 PASOS + CÁLCULO DINÁMICO
+    // ========================================================
+    function initWizardStep1() {
+      wizard.active = true;
+      wizard.step = 1;
+      appendUserMsg("Quiero dimensionar una planta con el cotizador inteligente.");
+
+      showBotTyping(true);
+      setTimeout(() => {
+        showBotTyping(false);
+        appendBotMsg(`
+          <p class="font-bold text-brand-navy text-xs">Paso 1 de 3: ¿Cuál es el sector o fuente de agua?</p>
+          <p class="text-slate-600 text-[11px]">Selecciona la opción más cercana a tu operación:</p>
+          <div class="flex flex-col gap-1.5 pt-2">
+            <button onclick="mostrarEquiposLineaChat('Agua de Pozo Profundo / Dureza y Sales')" class="text-left bg-slate-50 hover:bg-brand-teal/10 hover:border-brand-teal p-2 rounded-xl border border-slate-200 font-semibold text-slate-800 text-xs">
+              💧 <strong>Agua de Pozo / Subterránea</strong> (Sales, dureza, turbidez)
+            </button>
+            <button onclick="mostrarEquiposLineaChat('Efluente Residual Industrial')" class="text-left bg-slate-50 hover:bg-brand-teal/10 hover:border-brand-teal p-2 rounded-xl border border-slate-200 font-semibold text-slate-800 text-xs">
+              🏭 <strong>Residual Industrial</strong> (Grasas, DQO, procesos químicos)
+            </button>
+            <button onclick="mostrarEquiposLineaChat('Residual Municipal / Sanitaria')" class="text-left bg-slate-50 hover:bg-brand-teal/10 hover:border-brand-teal p-2 rounded-xl border border-slate-200 font-semibold text-slate-800 text-xs">
+              🏙️ <strong>Sanitaria / Municipal</strong> (Desarrollos, campamentos, parques)
+            </button>
+            <button onclick="mostrarEquiposLineaChat('Operación Minera / Lodos Pesados')" class="text-left bg-slate-50 hover:bg-brand-teal/10 hover:border-brand-teal p-2 rounded-xl border border-slate-200 font-semibold text-slate-800 text-xs">
+              ⛰️ <strong>Minería / Lodos</strong> (Espesado de jales, pulpas, pasta)
+            </button>
+          </div>
+        `);
+      }, 500);
+    }
+
+    // MAPEO DE BOTONES RÁPIDOS DEL CHAT A LÍNEAS DE EQUIPOS (26 equipos del catálogo de ingeniería)
+    const LINEA_CHAT_MAP = {
+      'Agua de Pozo Profundo / Dureza y Sales': 'biologico-membranas',
+      'Efluente Residual Industrial': 'clarificacion-fisicoquimico',
+      'Residual Municipal / Sanitaria': 'biologico-membranas',
+      'Operación Minera / Lodos Pesados': 'lodos-espesamiento-filtracion'
+    };
+
+    function mostrarEquiposLineaChat(source) {
+      const linea = LINEA_CHAT_MAP[source];
+      appendUserMsg(source);
+      const equipos = (typeof CAT_ING_DATOS !== 'undefined' ? CAT_ING_DATOS : []).filter(e => e.linea === linea);
+      const lista = equipos.map(e => `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 mb-2">
+          <p class="font-bold text-brand-navy text-xs mb-1 leading-relaxed">${sanitizarTextoHYDRI(e.titulo)}</p>
+          <button onclick="descargarFichaAisladaPorId('${escapeAttr(e.id)}')" class="w-full py-1.5 rounded-xl border border-brand-navy text-brand-navy font-bold text-[10px] hover:bg-brand-navy hover:text-white transition">
+            📄 Abrir / Descargar Ficha Técnica (PDF)
+          </button>
+        </div>
+      `).join('') || '<p class="text-slate-600 text-xs">No hay equipos disponibles en esta línea.</p>';
+      showBotTyping(false);
+      appendBotMsg(`
+        <p class="font-bold text-brand-navy text-xs">Equipos HYDRI - Línea ${source}</p>
+        <p class="text-slate-600 text-xs mt-1 leading-relaxed">${equipos.length} equipo(s) disponible(s). Haz clic en "Abrir / Descargar Ficha Técnica (PDF)" para generar la hoja de 1 sola hoja.</p>
+        <div class="mt-2 space-y-2">${lista}</div>
+      `);
+    }
+
+    function handleWizardStep1(source) {
+      wizard.sectorOrSource = source;
+      appendUserMsg(source);
+      wizard.step = 2;
+
+      showBotTyping(true);
+      setTimeout(() => {
+        showBotTyping(false);
+        appendBotMsg(`
+          <p class="font-bold text-brand-navy text-xs">Paso 2 de 3: ¿Cuál es el objetivo principal del proyecto?</p>
+          <div class="flex flex-col gap-1.5 pt-2">
+            <button onclick="handleWizardStep2('Cumplimiento estricto NOM-001-SEMARNAT-2021')" class="text-left bg-slate-50 hover:bg-brand-teal/10 hover:border-brand-teal p-2 rounded-xl border border-slate-200 font-semibold text-slate-800 text-xs">
+              📜 <strong>Cumplir NOM-001-SEMARNAT-2021</strong> (Evitar multas de CONAGUA)
+            </button>
+            <button onclick="handleWizardStep2('Remoción de grasas, aceites y SST')" class="text-left bg-slate-50 hover:bg-brand-teal/10 hover:border-brand-teal p-2 rounded-xl border border-slate-200 font-semibold text-slate-800 text-xs">
+              🧪 <strong>Remover Grasas, Aceites y Sólidos</strong> (Pretratamiento pesado)
+            </button>
+            <button onclick="handleWizardStep2('Agua ultrapura para calderas / torres de enfriamiento')" class="text-left bg-slate-50 hover:bg-brand-teal/10 hover:border-brand-teal p-2 rounded-xl border border-slate-200 font-semibold text-slate-800 text-xs">
+              ⚡ <strong>Agua Ultrapura / Desmineralización</strong> (Calderas y procesos)
+            </button>
+            <button onclick="handleWizardStep2('Espesamiento de lodos y recuperación de agua')" class="text-left bg-slate-50 hover:bg-brand-teal/10 hover:border-brand-teal p-2 rounded-xl border border-slate-200 font-semibold text-slate-800 text-xs">
+              🔄 <strong>Deshidratado de Lodos / Reúso</strong> (Recuperar más del 80%)
+            </button>
+          </div>
+        `);
+      }, 500);
+    }
+
+    function handleWizardStep2(goal) {
+      wizard.problemOrGoal = goal;
+      appendUserMsg(goal);
+      wizard.step = 3;
+
+      showBotTyping(true);
+      setTimeout(() => {
+        showBotTyping(false);
+        appendBotMsg(`
+          <p class="font-bold text-brand-navy text-xs">Paso 3 de 3: ¿Qué caudal o gasto aproximado necesitas tratar?</p>
+          <div class="flex flex-col gap-1.5 pt-2">
+            <button onclick="handleWizardStep3('1 a 3 LPS (Pequeña planta / Hotel / Hospital)')" class="text-left bg-slate-50 hover:bg-brand-teal/10 hover:border-brand-teal p-2 rounded-xl border border-slate-200 font-semibold text-slate-800 text-xs">
+              🔹 <strong>1 a 3 Litros/seg</strong> (80 a 250 m³/día)
+            </button>
+            <button onclick="handleWizardStep3('5 a 10 LPS (Planta Industrial Mediana)')" class="text-left bg-slate-50 hover:bg-brand-teal/10 hover:border-brand-teal p-2 rounded-xl border border-slate-200 font-semibold text-slate-800 text-xs">
+              🔹 <strong>5 a 10 Litros/seg</strong> (400 a 850 m³/día)
+            </button>
+            <button onclick="handleWizardStep3('15 a 30+ LPS (Gran Industria / Minería / Municipio)')" class="text-left bg-slate-50 hover:bg-brand-teal/10 hover:border-brand-teal p-2 rounded-xl border border-slate-200 font-semibold text-slate-800 text-xs">
+              🔹 <strong>15 a 30+ Litros/seg</strong> (&gt; 1,300 m³/día)
+            </button>
+            <button onclick="handleWizardStep3('Por definir con análisis físico-químico')" class="text-left bg-slate-50 hover:bg-brand-teal/10 hover:border-brand-teal p-2 rounded-xl border border-slate-200 font-semibold text-slate-800 text-xs">
+              🔹 <strong>Por definir con caracterización de agua</strong>
+            </button>
+          </div>
+        `);
+      }, 500);
+    }
+
+    // AJUSTE 4: AFINACIÓN DE LA LÓGICA DEL COTIZADOR PRIORIZANDO EL OBJETIVO ESPECÍFICO
+    function handleWizardStep3(flow) {
+      wizard.flow = flow;
+      appendUserMsg(flow);
+      wizard.step = 4;
+
+      let recommendedTrain = "";
+      let rationale = "";
+
+      const g = wizard.problemOrGoal.toLowerCase();
+      const s = wizard.sectorOrSource.toLowerCase();
+
+      // Prioridad 1: Objetivo específico
+      if (g.includes("lodos") || g.includes("espesamiento")) {
+        recommendedTrain = "Espesador de Gravedad HYDRI con Drive de Alto Torque + Silo de Cal y Prensa";
+        rationale = "Concentración continua de sólidos pesados, espesamiento de pasta y estabilización química con lechada de cal para cumplimiento NOM-004.";
+      } else if (g.includes("grasas") || g.includes("aceites")) {
+        recommendedTrain = "Tren Fisicoquímico + Unidad DAF HYDRI de Alta Tasa + Clarificador Secundario";
+        rationale = "Las microburbujas presurizadas (20-40 µm) del sistema DAF garantizan remover >95% de grasas, aceites y emulsiones antes de cualquier descarga o filtro.";
+      } else if (g.includes("calderas") || g.includes("desmineralización") || g.includes("ultrapura")) {
+        recommendedTrain = "Filtración Multimedia + Suavizador Dúplex / Intercambio Iónico + Skid Ósmosis Inversa Inox 316 HYDRI";
+        rationale = "Eliminación absoluta de dureza de calcio/magnesio y más del 99.5% de sólidos disueltos totales (TDS) para evitar incrustaciones críticas en calderas de vapor.";
+      } else if (g.includes("nom-001")) {
+        recommendedTrain = "Tren Biológico de Alta Tasa + Biorreactor de Membrana MBR HYDRI (con Pretratamiento DAF/Lamelar)";
+        rationale = "Garantiza efluente con 0 coloides, turbidez nula y remoción drástica de toxicidad aguda y DQO exigida por la NOM-001-SEMARNAT-2021.";
+      } 
+      // Prioridad 2: Evaluación por sector/fuente si no cayó en los anteriores
+      else if (s.includes("minera")) {
+        recommendedTrain = "Espesadores de Pasta HYDRI + Drives Pesados + Silos de Dosificación de Cal";
+        rationale = "Recuperación masiva del 85% del agua en sitio y neutralización de drenaje ácido de mina.";
+      } else if (s.includes("pozo")) {
+        recommendedTrain = "Pre-filtración Multimedia + Suavizador + Sistema de Ósmosis Inversa Industrial HYDRI";
+        rationale = "Acondicionamiento de agua subterránea salobre o dura para uso en procesos y calderas industriales.";
+      } else {
+        recommendedTrain = "Planta Paquete Sanitaria Modular HYDRI (Tecnología de Lodos Activados o MBR)";
+        rationale = "Sistema modular compacto plug & play para descarga limpia o reúso en riego de áreas verdes.";
+      }
+
+      showBotTyping(true);
+      setTimeout(() => {
+        showBotTyping(false);
+        appendBotMsg(`
+          <div class="space-y-2">
+            <div class="flex items-center space-x-1.5 text-emerald-600 font-bold">
+              <i class="fa-solid fa-circle-check text-sm"></i>
+              <span>Cálculo Técnico Preliminar Generado</span>
+            </div>
+            
+            <div class="bg-brand-navy text-white p-3 rounded-xl space-y-1.5 text-[11px]">
+              <div><strong>• Sector / Fuente:</strong> <span class="text-brand-teal">${wizard.sectorOrSource}</span></div>
+              <div><strong>• Meta Técnica:</strong> <span>${wizard.problemOrGoal}</span></div>
+              <div><strong>• Caudal:</strong> <span>${wizard.flow}</span></div>
+              <div class="pt-1 border-t border-slate-700">
+                <strong class="text-brand-teal block">Tren Recomendado HYDRI:</strong>
+                <span class="text-white font-medium">${recommendedTrain}</span>
+              </div>
+              <p class="text-[10px] text-slate-300 italic pt-1">${rationale}</p>
+            </div>
+
+            <p class="font-bold text-slate-800 text-xs pt-1">Para generar tu ficha técnica oficial y presupuesto:</p>
+            
+            <div class="space-y-1.5 pt-1">
+              <input id="leadNameInput" type="text" placeholder="Tu Nombre completo y Puesto" class="w-full p-2 bg-slate-100 border border-slate-300 rounded-lg text-xs focus:bg-white focus:outline-none focus:border-brand-teal">
+              <input id="leadCompanyInput" type="text" placeholder="Empresa o Planta Industrial" class="w-full p-2 bg-slate-100 border border-slate-300 rounded-lg text-xs focus:bg-white focus:outline-none focus:border-brand-teal">
+              <input id="leadPhoneInput" type="tel" placeholder="WhatsApp / Teléfono a 10 dígitos" class="w-full p-2 bg-slate-100 border border-slate-300 rounded-lg text-xs focus:bg-white focus:outline-none focus:border-brand-teal">
+              
+              <button onclick="submitLeadAndOpenWhatsApp('${recommendedTrain}')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 rounded-xl font-bold text-xs shadow-md transition flex items-center justify-center space-x-2 mt-2">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>Enviar Ficha a Ventas HYDRI</span>
+              </button>
+            </div>
+          </div>
+        `);
+      }, 700);
+    }
+
+    function submitLeadAndOpenWhatsApp(recommendedTrain) {
+      const name = document.getElementById('leadNameInput')?.value || "Interesado";
+      const company = document.getElementById('leadCompanyInput')?.value || "Empresa Industrial";
+      const phone = document.getElementById('leadPhoneInput')?.value || "81XXXXXXXX";
+
+      wizard.contactName = name;
+      wizard.companyName = company;
+      wizard.phone = phone;
+
+      const waMsg = `Qué tal Ing. Rubí, me gustaría tratar con ustedes la cotización y asesoría técnica del siguiente proyecto:\n` +
+        `----------------------------------------\n` +
+        `👤 *Contacto:* ${name}\n` +
+        `🏢 *Empresa:* ${company}\n` +
+        `📱 *Teléfono:* ${phone}\n` +
+        `💧 *Fuente / Sector:* ${wizard.sectorOrSource}\n` +
+        `🎯 *Objetivo / Requerimientos:* ${wizard.problemOrGoal}\n` +
+        `📊 *Caudal:* ${wizard.flow}\n` +
+        `⚙️ *Equipo / Tren Recomendado:* ${recommendedTrain}\n` +
+        `----------------------------------------\n` +
+        `Solicito ficha técnica oficial y propuesta presupuestal.`;
+
+      const waUrl = "https://wa.me/528131012697?text=" + encodeURIComponent(waMsg);
+
+      appendUserMsg(`Datos enviados: ${name} (${company}), Tel: ${phone}`);
+      
+      appendBotMsg(`
+        <div class="text-center space-y-2 py-1">
+          <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-base">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <p class="font-bold text-slate-900 text-xs">¡Ficha Generada Exitosamente!</p>
+          <p class="text-slate-600 text-[11px]">Se abrió tu enlace directo con el departamento de ventas de HYDRI Monterrey.</p>
+          <a href="${waUrl}" target="_blank" class="inline-flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-4 py-2 rounded-xl text-xs shadow-md transition mt-1">
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span>Abrir Chat de WhatsApp</span>
+          </a>
+        </div>
+      `);
+
+      window.open(waUrl, '_blank');
+    }
+
+    function askBotPreset(type) {
+      if (type === 'NOM-001') {
+        openBotWithContext("Cumplimiento NOM-001-SEMARNAT-2021");
+      } else if (type === 'DAF') {
+        openBotWithContext("Flotación por Aire Disuelto (DAF)");
+      }
+    }
+
+    function requestDirectEngineerPhone() {
+      appendUserMsg("Deseo hablar con un Ingeniero de HYDRI.");
+      showBotTyping(true);
+      setTimeout(() => {
+        showBotTyping(false);
+        appendBotMsg(`
+          <p class="font-bold text-slate-900 text-xs">Atención Técnica Inmediata en Monterrey:</p>
+          <div class="bg-slate-100 p-3 rounded-xl border border-slate-200 text-xs space-y-1.5 mt-2">
+            <p><i class="fa-solid fa-location-dot text-brand-navy mr-1.5"></i> <strong>Sede:</strong> Av. Eugenio Garza Sada #3820, Piso 8, Monterrey</p>
+            <p><i class="fa-brands fa-whatsapp text-emerald-600 mr-1.5"></i> <strong>WhatsApp:</strong> <a href="https://wa.me/528131012697" class="text-brand-navy font-bold hover:underline">+52 81 3101 2697</a></p>
+            <p><i class="fa-solid fa-envelope text-brand-cyan mr-1.5"></i> <strong>Correo:</strong> ventas@hydri.com.mx</p>
+          </div>
+        `);
+      }, 400);
+    }
+
+    // FUNCIÓN AUXILIAR PARA NORMALIZAR ACENTOS (AJUSTE 3)
+    function normalizeText(text) {
+      return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    }
+
+    // --- NUEVO: DETECCIÓN DE SOLICITUD DE FICHA TÉCNICA / PDF DESDE EL CHAT ---
+    function esSolicitudFichaPDF(normQ){
+      return /ficha|pdf|manual|especificacion|catalogo|documento|descargar/.test(normQ);
+    }
+
+    function slugifyCatalogo(t){
+      return normalizeText(t).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+    }
+
+    function buscarIdEquipoPorTitulo(tituloRespuesta){
+      if(typeof CAT_ING_DATOS==='undefined' || !CAT_ING_DATOS || CAT_ING_DATOS.length===0) return null;
+      const tr = normalizeText(tituloRespuesta);
+      for(const e of CAT_ING_DATOS){
+        const et = normalizeText(e.titulo);
+        if(et && (tr.includes(et) || et.includes(tr))) return e.id;
+        const sl = slugifyCatalogo(e.titulo);
+        if(sl && tr.includes(sl.replace(/-/g,' '))) return e.id;
+      }
+      return null;
+    }
+
+    function detectarEquipoEnConsulta(normQ){
+      const mapa = [
+        { keys: ['mbr','membrana','membranas','biorreactor'], id: 'mbr' },
+        { keys: ['osmosis','osmosis inversa','inversa','sales'], id: 'osmosis-inversa' },
+        { keys: ['clarificador','contacto de solidos','clearstream'], id: 'clarificador-de-contacto-de-solidos' },
+        { keys: ['daf','flotacion','aire disuelto'], id: 'unidades-de-flotacion-por-aire-disuelto-daf' },
+        { keys: ['drive','trasmision','transmision','rastre','rastra','retrofit'], id: 'drives' },
+        { keys: ['espesador','relaves','pasta'], id: 'espesadores' },
+        { keys: ['ultrafiltracion','uf'], id: 'ultrafiltracion' },
+        { keys: ['filtro','filtros','presurizado','percolador'], id: 'filtros-presurizados' },
+        { keys: ['intercambio','resina','resinas'], id: 'intercambio-ionico' },
+      ];
+      for(const m of mapa){
+        if(m.keys.some(k=>normQ.includes(k))){
+          if(typeof CAT_ING_DATOS!=='undefined' && CAT_ING_DATOS.some(e=>e.id===m.id)) return m.id;
+        }
+      }
+      return null;
+    }
+
+    function appendCierreComercial() {
+      appendBotMsg(`
+        <p class="text-slate-600 text-xs mt-2 border-t border-slate-200 pt-2 italic leading-relaxed">
+          Para dimensionamiento exacto, precios o levantamiento técnico, completa el formulario de cotización en esta misma página.
+        </p>
+      `);
+    }
+
+    // AJUSTE 3: MOTOR DE RESPUESTAS CON BASE DE CONOCIMIENTO REAL DE HYDRI + WHATSAPP
+    function handleUserChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('bot-user-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+
+      appendUserMsg(text);
+      showBotTyping(true);
+
+      setTimeout(() => {
+        showBotTyping(false);
+        const normQ = normalizeText(text);
+        const comercial = /precio|costo|cotiz|cotizar|presupuesto|lps|gpm|caudal|telefono|telefono|contacto|whatsapp|email|correo|direccion|monterrey|oficina/.test(normQ);
+        let htmlRespuesta = null;
+        let etiquetaCta = "Consulta general HYDRI";
+
+        // 0. BÚSQUEDA PRIMARIA EN BASE TÉCNICA HYDRI (única fuente autorizada)
+        const bt = buscarBaseTecnica(text);
+        if (bt) {
+          const idFicha = buscarIdEquipoPorTitulo(bt.titulo) || detectarEquipoEnConsulta(normQ);
+          const btnPdf = `<button class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-dark transition shadow-sm shadow-brand-navy/20" onclick="generarPDFRespuestaChat('${escapeAttr(sanitizarTextoHYDRI(bt.titulo))}', '${escapeAttr(sanitizarTextoHYDRI(bt.resumen))}', '${escapeAttr(idFicha || '')}')"><i class="fa-solid fa-file-pdf text-[10px]"></i>📄 Descargar Respuesta / Ficha en PDF (1 Hoja)</button>`;
+          htmlRespuesta = `
+            <p class="font-bold text-brand-navy text-xs">${sanitizarTextoHYDRI(bt.titulo)}</p>
+            <p class="text-slate-600 text-xs mt-1 leading-relaxed">${sanitizarTextoHYDRI(bt.resumen)}</p>
+            ${btnPdf}
+            <p class="text-brand-navy font-semibold text-xs mt-2">Para dimensionamiento exacto, precios o levantamiento técnico, completa el formulario de cotización en esta misma página.</p>
+          `;
+          etiquetaCta = `Consulta técnica: ${bt.titulo}`;
+        }
+        // 1. Búsqueda en productos de la base de conocimiento real
+        else {
+          let matched = null;
+          for (const p of HYDRI_KNOWLEDGE.productos) {
+            const haystack = (p.nombre + ' ' + (p.descripcion||'') + ' ' + (p.aplicaciones||[]).join(' ') + ' ' + (p.ventajas||[]).join(' ')).toLowerCase();
+            const words = normQ.split(/\s+/).filter(w => w.length > 2);
+            if (words.some(w => haystack.includes(w))) {
+              matched = p;
+              break;
+            }
+          }
+          if (matched) {
+            const idFicha = detectarEquipoEnConsulta(normQ) || matched.id;
+            const btnPdf = `<button class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-dark transition shadow-sm shadow-brand-navy/20" onclick="generarPDFRespuestaChat('${escapeAttr(sanitizarTextoHYDRI(matched.nombre))}', '${escapeAttr(sanitizarTextoHYDRI(matched.descripcion))}', '${escapeAttr(idFicha || '')}')"><i class="fa-solid fa-file-pdf text-[10px]"></i>📄 Descargar Respuesta / Ficha en PDF (1 Hoja)</button>`;
+            htmlRespuesta = `
+              <p class="font-bold text-brand-navy text-xs">${sanitizarTextoHYDRI(matched.nombre)}</p>
+              <p class="text-slate-600 text-xs mt-1">${sanitizarTextoHYDRI(matched.descripcion)}</p>
+              ${btnPdf}
+              <div class="mt-2 p-2 bg-slate-50 border border-slate-200 rounded-lg text-[11px] text-slate-700">
+                <strong class="block mb-1">Aplicaciones:</strong> <span class="text-slate-600">${(matched.aplicaciones||[]).map(a=>sanitizarTextoHYDRI(a)).join(', ')}</span>
+              </div>
+              <div class="mt-2 p-2 bg-brand-navy/5 border border-brand-teal/20 rounded-lg text-[11px] text-slate-700">
+                <strong class="text-brand-teal block mb-1 flex items-center gap-1"><i class="fa-solid fa-star"></i> Ventajas HYDRI:</strong>
+                <ul class="list-disc list-inside text-slate-600 space-y-0.5">${(matched.ventajas||[]).map(v => `<li>${sanitizarTextoHYDRI(v)}</li>`).join('')}</ul>
+              </div>
+            `;
+            etiquetaCta = `Consulta sobre ${matched.nombre}`;
+          }
+          // 2. Búsqueda por servicios
+          else {
+            const svcMatch = HYDRI_KNOWLEDGE.servicios.find(s => normQ.includes(normalizeText(s)));
+            if (svcMatch || normQ.includes("servicio") || normQ.includes("mantenimiento") || normQ.includes("ingenieria") || normQ.includes("diseño")) {
+              const btnPdf = `<button class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-dark transition shadow-sm shadow-brand-navy/20" onclick="generarPDFRespuestaChat('Servicios HYDRI', '${escapeAttr(sanitizarTextoHYDRI(HYDRI_KNOWLEDGE.servicios.join('. ')))}', '')"><i class="fa-solid fa-file-pdf text-[10px]"></i>📄 Descargar Respuesta / Ficha en PDF (1 Hoja)</button>`;
+              htmlRespuesta = `
+                <p class="font-bold text-brand-navy text-xs">Servicios HYDRI</p>
+                <p class="text-slate-600 text-xs mt-1">Contamos con ${HYDRI_KNOWLEDGE.servicios.length} servicios especializados:</p>
+                ${btnPdf}
+                <ul class="text-slate-600 text-xs mt-1 space-y-1 list-disc list-inside">${HYDRI_KNOWLEDGE.servicios.map(s => `<li>${s}</li>`).join('')}</ul>
+              `;
+              etiquetaCta = "Solicitar servicio de HYDRI";
+            }
+            // 3. NOM-001 / normativa
+            else if (normQ.includes("nom-001") || normQ.includes("norma") || normQ.includes("descarga") || normQ.includes("conagua") || normQ.includes("semarnat")) {
+              const btnPdf = `<button class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-dark transition shadow-sm shadow-brand-navy/20" onclick="generarPDFRespuestaChat('${escapeAttr(HYDRI_KNOWLEDGE.nom001.nombre)}', '${escapeAttr(sanitizarTextoHYDRI(HYDRI_KNOWLEDGE.nom001.descripcion + ' ' + HYDRI_KNOWLEDGE.nom001.solucion))}', '')"><i class="fa-solid fa-file-pdf text-[10px]"></i>📄 Descargar Respuesta / Ficha en PDF (1 Hoja)</button>`;
+              htmlRespuesta = `
+                <p class="font-bold text-slate-900 text-xs">${HYDRI_KNOWLEDGE.nom001.nombre}:</p>
+                <p class="text-slate-600 text-xs mt-1">${HYDRI_KNOWLEDGE.nom001.descripcion}</p>
+                ${btnPdf}
+                <p class="text-brand-navy font-semibold text-xs mt-1">${HYDRI_KNOWLEDGE.nom001.solucion}</p>
+              `;
+              etiquetaCta = "Diagnóstico de cumplimiento NOM-001";
+            }
+            // 4. Contacto / ubicación / whatsapp / email
+            else if (normQ.includes("contacto") || normQ.includes("telefono") || normQ.includes("whatsapp") || normQ.includes("email") || normQ.includes("correo") || normQ.includes("direccion") || normQ.includes("monterrey") || normQ.includes("oficina")) {
+              const btnPdf = `<button class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-dark transition shadow-sm shadow-brand-navy/20" onclick="generarPDFRespuestaChat('Contacto HYDRI', '${escapeAttr(sanitizarTextoHYDRI(HYDRI_KNOWLEDGE.contacto.telefono + ' ' + HYDRI_KNOWLEDGE.contacto.email + ' ' + HYDRI_KNOWLEDGE.contacto.direccion))}', '')"><i class="fa-solid fa-file-pdf text-[10px]"></i>📄 Descargar Respuesta / Ficha en PDF (1 Hoja)</button>`;
+              htmlRespuesta = `
+                <p class="font-bold text-brand-navy text-xs">Contacto HYDRI</p>
+                ${btnPdf}
+                <div class="bg-slate-100 p-3 rounded-xl border border-slate-200 text-xs space-y-1.5 mt-2">
+                  <p><i class="fa-brands fa-whatsapp text-emerald-600 mr-1.5"></i> <strong>WhatsApp / Teléfono:</strong> <a href="${HYDRI_KNOWLEDGE.contacto.whatsapp}" class="text-brand-navy font-bold hover:underline">${HYDRI_KNOWLEDGE.contacto.telefono}</a></p>
+                  <p><i class="fa-solid fa-envelope text-brand-cyan mr-1.5"></i> <strong>Correo:</strong> <a href="mailto:${HYDRI_KNOWLEDGE.contacto.email}" class="text-brand-navy font-bold hover:underline">${HYDRI_KNOWLEDGE.contacto.email}</a></p>
+                  <p><i class="fa-solid fa-location-dot text-brand-navy mr-1.5"></i> <strong>Dirección:</strong> ${HYDRI_KNOWLEDGE.contacto.direccion}</p>
+                </div>
+              `;
+              etiquetaCta = "Contactar a HYDRI por WhatsApp";
+            }
+            // 5. Empresa / quiénes somos / experiencia
+            else if (normQ.includes("empresa") || normQ.includes("quienes") || normQ.includes("somos") || normQ.includes("experiencia") || normQ.includes("años")) {
+              const btnPdf = `<button class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-dark transition shadow-sm shadow-brand-navy/20" onclick="generarPDFRespuestaChat('${escapeAttr(HYDRI_KNOWLEDGE.empresa.nombre)}', '${escapeAttr(sanitizarTextoHYDRI(HYDRI_KNOWLEDGE.empresa.descripcion + ' ' + HYDRI_KNOWLEDGE.empresa.eslogan))}', '')"><i class="fa-solid fa-file-pdf text-[10px]"></i>📄 Descargar Respuesta / Ficha en PDF (1 Hoja)</button>`;
+              htmlRespuesta = `
+                <p class="font-bold text-brand-navy text-xs">${HYDRI_KNOWLEDGE.empresa.nombre}</p>
+                ${btnPdf}
+                <p class="text-slate-600 text-xs mt-1">${HYDRI_KNOWLEDGE.empresa.descripcion}</p>
+                <p class="text-brand-navy font-semibold text-xs mt-1">${HYDRI_KNOWLEDGE.empresa.eslogan}</p>
+                <ul class="text-slate-600 text-xs mt-1 space-y-1 list-disc list-inside">${HYDRI_KNOWLEDGE.empresa.valores.map(v => `<li>${v}</li>`).join('')}</ul>
+              `;
+              etiquetaCta = "Conocer más de HYDRI";
+            }
+            // 6. Mercados / sectores
+            else if (normQ.includes("sector") || normQ.includes("mercado") || normQ.includes("industrial") || normQ.includes("municipal") || normQ.includes("mineria")) {
+              const btnPdf = `<button class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-dark transition shadow-sm shadow-brand-navy/20" onclick="generarPDFRespuestaChat('Sectores HYDRI', '${escapeAttr(sanitizarTextoHYDRI(Object.values(HYDRI_KNOWLEDGE.mercados).map(m=>m.nombre + ' ' + (m.subtipos||[]).join(' ')).join('. ')))}', '')"><i class="fa-solid fa-file-pdf text-[10px]"></i>📄 Descargar Respuesta / Ficha en PDF (1 Hoja)</button>`;
+              htmlRespuesta = `
+                <p class="font-bold text-brand-navy text-xs">Sectores que atendemos</p>
+                ${btnPdf}
+                <div class="text-slate-600 text-xs mt-1 space-y-2">
+                  ${Object.values(HYDRI_KNOWLEDGE.mercados).map(m => `<div class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-teal mt-0.5"></i><div><strong>${m.nombre}</strong><span class="text-[10px] block text-slate-500 mt-0.5">${m.subtipos ? m.subtipos.join(', ') : ''}</span></div></div>`).join('')}
+                </div>
+              `;
+              etiquetaCta = "Proyecto por sector industrial/municipal/minería";
+            }
+            // 6.5. Solicitud de ficha técnica / PDF sin equipo especificado
+            else if (esSolicitudFichaPDF(normQ)) {
+              const idFicha = detectarEquipoEnConsulta(normQ);
+              if (idFicha) {
+                htmlRespuesta = `<p class="font-bold text-brand-navy text-xs">Ficha Técnica HYDRI</p><p class="text-slate-600 text-xs mt-1">Tengo disponible la ficha técnica de este equipo. Haz clic para abrirla:</p><button class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-dark transition shadow-sm" onclick="descargarFichaAisladaPorId('${idFicha}')"><i class="fa-solid fa-file-pdf text-[10px]"></i>📄 Abrir / Descargar Ficha Técnica (PDF)</button>`;
+                etiquetaCta = "Ficha técnica: " + idFicha;
+              } else {
+                htmlRespuesta = `<p class="font-bold text-brand-navy text-xs">Ficha Técnica HYDRI</p><p class="text-slate-600 text-xs mt-1">Indícame de qué equipo o refacción necesitas la ficha (MBR, Ósmosis Inversa, Clarificador de Contacto de Sólidos, DAF, Espesadores, Drives, Ultrafiltración, Filtros o Intercambio Iónico), o usa el buscador del catálogo de ingeniería de esta página.</p>`;
+                etiquetaCta = "Ficha técnica sin especificar";
+              }
+            }
+            // 7. Respuesta abierta por defecto
+            else {
+              const btnPdf = `<button class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-dark transition shadow-sm shadow-brand-navy/20" onclick="generarPDFRespuestaChat('Consulta General HYDRI', '${escapeAttr(sanitizarTextoHYDRI('Entendido tu requerimiento sobre ' + text))}', '')"><i class="fa-solid fa-file-pdf text-[10px]"></i>📄 Descargar Respuesta / Ficha en PDF (1 Hoja)</button>`;
+              htmlRespuesta = `
+                <p class="text-slate-700 text-xs">Entendido tu requerimiento sobre <em>"${text}"</em>.</p>
+                ${btnPdf}
+                <p class="text-slate-600 text-xs mt-1">Contamos con ingenieros hidráulicos especialistas en Monterrey para evaluar tu caso y ofrecerte la solución adecuada.</p>
+                <div class="pt-2 flex flex-col gap-1.5">
+                  <button onclick="initWizardStep1()" class="text-left bg-slate-100 hover:bg-slate-200 p-2 rounded-lg font-bold text-xs text-brand-navy">
+                    ⚡ Dimensionar proyecto con el cotizador inteligente
+                  </button>
+                  <button onclick="requestDirectEngineerPhone()" class="text-left bg-slate-100 hover:bg-slate-200 p-2 rounded-lg font-bold text-xs text-slate-700">
+                    📞 Solicitar llamada con un ingeniero
+                  </button>
+                </div>
+              `;
+              etiquetaCta = "Consulta general HYDRI";
+            }
+          }
+        }
+
+        if (htmlRespuesta) {
+          appendBotMsg(htmlRespuesta);
+          if (comercial) {
+            appendCierreComercial();
+          }
+        }
+        appendWhatsAppCta(etiquetaCta);
+      }, 500);
+    }
+
+    function irFormularioCotizacion() {
+      const cont = document.getElementById('hydri-bot-container');
+      if (cont) cont.scrollIntoView({ behavior: 'smooth' });
+      startBotWizard();
+    }
+
+    function appendWhatsAppCta(consulta) {
+      const box = document.getElementById('bot-messages');
+      const div = document.createElement('div');
+      div.className = "flex items-start space-x-2 mt-3 pt-3 border-t border-slate-200";
+      div.innerHTML = `
+        <div class="bg-brand-teal text-slate-950 p-2.5 rounded-2xl rounded-tl-none shadow-sm text-xs leading-relaxed max-w-[88%]">
+          <div class="flex items-center gap-1.5 mb-1">
+            <i class="fa-solid fa-file-contract text-[10px]"></i>
+            <span class="font-bold text-[10px] uppercase tracking-wider">Ir al Formulario de Cotización</span>
+          </div>
+          <p class="text-[10px] text-slate-700">¿Te sirvió esta información? Completa el formulario de cotización en esta misma página para recibir tu presupuesto.</p>
+          <button class="block mt-1.5 w-full inline-flex items-center space-x-1 bg-white border border-brand-teal text-brand-teal font-bold text-[10px] px-2.5 py-1 rounded hover:bg-brand-teal hover:text-white transition" onclick="irFormularioCotizacion()">
+            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+            <span>Ir al Formulario de Cotización</span>
+          </button>
+        </div>
+      `;
+      box.appendChild(div);
+      scrollBotBottom();
+    }
+
+    function resetBotConversation() {
+      wizard = { active: false, step: 0, sectorOrSource: "", problemOrGoal: "", flow: "", contactName: "", companyName: "", phone: "" };
+      document.getElementById('bot-messages').innerHTML = '';
+      showInitialBotGreeting();
+      ['hydri_chat_historial', 'hydri_chat_mensajes', 'hydri_bot_history', 'hydri_chat_state'].forEach(function (key) {
+        try { localStorage.removeItem(key); } catch (e) {}
+        try { sessionStorage.removeItem(key); } catch (e) {}
+      });
+    }
+
+    // ANIMACIONES AL SCROLL (Intersection Observer)
+    (function initReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    })();
+  </script>
+
+  <!-- ======================================================== -->
+  <!-- MOTOR DEL CATÁLOGO DE INGENIERÍA, SERVICIOS Y REFACCIONES -->
+  <!-- ======================================================== -->
+  <script>
+    /* Estado del catálogo de ingeniería */
+    let CAT_ING_DATOS = [];
+    let CAT_ING_LINEA = 'todos';
+    let CAT_ING_TEXTO = '';
+    let CAT_ING_TODOS = false;
+const CAT_ING_INICIAL = 6;
+
+function sanitizarTextoHYDRI(texto){
+  if(!texto) return '';
+  let s = String(texto);
+  s = s.replace(/\bToray\s*["']?MEMBRAY["']?/gi, 'membranas planas sumergidas de PVDF/PET (0.08 µm) de suministro HYDRI');
+  s = s.replace(/\bMEMBRAY\b/gi, 'membranas HYDRI');
+  s = s.replace(/\bToray\b/gi, 'tecnología de membranas HYDRI');
+  s = s.replace(/\bSiemens\b/gi, 'automatización y control industrial integrado por HYDRI');
+  s = s.replace(/\bClearStream\b/gi, 'clarificadores de contacto de sólidos HYDRI');
+  s = s.replace(/\bClearflo\b/gi, 'filtros percoladores HYDRI');
+  s = s.replace(/\bNautilus\b/gi, 'tecnología de cuchillas en espiral HYDRI');
+  s = s.replace(/\bASME\b/gi, 'estándares de calidad HYDRI');
+  s = s.replace(/\bAPI 421\b/gi, 'normas de separación HYDRI');
+  s = s.replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '');
+  s = s.replace(/\+?\d[\d\s\-()]{6,}\d/g, '');
+  s = s.replace(/https?:\/\/[^\s)]+/g, '');
+  s = s.replace(/www\.[^\s)]+/g, '');
+  s = s.replace(/\b\w+\.(md|html)\b/gi, '');
+  s = s.replace(/\b(México|Mexico|Estados Unidos|USA|EE\.UU\.|Alemania|China|Japón|Corea|Francia|Italia|España|Reino Unido|Canadá|Brasil|Colombia|Chile|Perú|Argentina|Uruguay|Paraguay|Bolivia|Ecuador|Venezuela|Costa Rica|Panamá|Guatemala|Honduras|El Salvador|Nicaragua|República Dominicana|Puerto Rico|Cuba|India|Taiwán|Singapur|Malasia|Tailandia|Vietnam|Indonesia|Filipinas|Australia|Nueva Zelanda|Sudáfrica|Nigeria|Kenia|Egipto|Arabia Saudita|Emiratos|Qatar|Kuwait|Omán|Bahréin|Jordania|Líbano|Siria|Irak|Irán|Turquía|Israel|Palestina|Rusia|Ucrania|Polonia|República Checa|Hungría|Rumania|Bulgaria|Grecia|Portugal|Suiza|Austria|Suecia|Noruega|Dinamarca|Finlandia|Islandia|Irlanda|Países Bajos|Bélgica|Luxemburgo|Lituania|Letonia|Estonia|Eslovaquia|Eslovenia|Croacia|Serbia|Albania|Macedonia|Bosnia|Montenegro|Kosovo|Moldavia|Bielorrusia|Georgia|Armenia|Azerbaiyán|Kazajistán|Uzbekistán|Turkmenistán|Tayikistán|Kirguistán|Mongolia|Nepal|Bután|Maldivas|Sri Lanka|Bangladesh|Brunéi|Timor|Papúa Nueva Guinea|Fiyi|Samoa|Tonga|Kiribati|Tuvalu|Nauru|Palaos|Micronesia|Islas Marshall|Nueva Caledonia|Polinesia|Guam|Samoa Americana|Islas Vírgenes|Islas Caimán|Bermudas|Bahamas|Barbados|Trinidad|Tobago|Jamaica|Haití|Antigua|San Cristóbal|San Vicente|Santa Lucía|Granada|Dominica|San Marino|Vaticano|Andorra|Mónaco|Liechtenstein|Malta|Chipre|Marruecos|Argelia|Túnez|Libia|Sudán|Etiopía|Somalia|Yibuti|Eritrea|Ruanda|Burundi|Tanzania|Uganda|Kenia|Malaui|Zambia|Zimbabue|Botswana|Namibia|Suazilandia|Lesoto|Madagascar|Mauricio|Comoras|Seychelles|Cabo Verde|Senegal|Gambia|Guinea-Bissau|Guinea|Sierra Leona|Liberia|Costa de Marfil|Ghana|Togo|Benín|Níger|Malí|Burkina Faso|Chad|Camerún|Guinea Ecuatorial|Gabón|República Centroafricana|República del Congo|República Democrática del Congo|Angola|Santo Tomé|Sahara Occidental)\b/gi, '');
+  s = s.replace(/\*/g, '');
+  s = s.replace(/Fig\.\s*[I\d-]+/gi, '');
+  s = s.replace(/en la Fig\.I-1 y la Fig\.I-2, respectivamente\./gi, '');
+  s = s.replace(/expreiencia/gi, 'experiencia');
+  s = s.replace(/biorecator/gi, 'biorreactor');
+  s = s.replace(/\s+/g,' ').trim();
+  return s;
+}
+
+function normalizarTexto(t){ return (t||'').normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim(); }
+    function escapeRegExp(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    function slugify(t){ return normalizarTexto(t).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+
+    function extraerCampo(campo, nombre){
+      const re = new RegExp(`\\*\\*${escapeRegExp(nombre)}:\\*\\*[^\\n]*`);
+      const m = campo.match(re);
+      if(!m) return '';
+      return m[0].replace(new RegExp(`\\*\\*${escapeRegExp(nombre)}:\\*\\*`),'').trim();
+    }
+
+    function extraerSeccion(texto, nombre){
+      const re = new RegExp(`### ${escapeRegExp(nombre)}[\\s\\S]*?(?=### |$)`);
+      const m = texto.match(re);
+      if(!m) return '';
+      return m[0].replace(new RegExp(`### ${escapeRegExp(nombre)}\\s*`,'i'),'').trim();
+    }
+
+    function limpiarMD(texto){
+      if(!texto) return '';
+      let s = String(texto);
+      s = s.replace(/https?:\/\/[^\s)]+/g,'');
+      s = s.replace(/\*\*/g,'');
+      s = s.replace(/#{1,6}\s/g,'');
+      s = s.replace(/\*\s/g,'');
+      s = s.replace(/\s+/g,' ').trim();
+      return s;
+    }
+
+    function sanitizarComercial(texto){
+      if(!texto) return '';
+      let s = String(texto);
+      s = s.replace(/Toray\s*["']?MEMBRAY["']?/gi, 'membranas planas sumergidas de HYDRI');
+      s = s.replace(/\bMEMBRAY\b/gi, 'membranas HYDRI');
+      s = s.replace(/\bToray\b/gi, 'HYDRI');
+      s = s.replace(/\bSiemens\b/gi, 'control automatizado integrado por HYDRI');
+      s = s.replace(/\bClearStream\b/gi, 'HYDRI');
+      s = s.replace(/\bClearflo\b/gi, 'filtros percoladores HYDRI');
+      s = s.replace(/\bNautilus\b/gi, 'sistema HYDRI');
+      s = s.replace(/\bASME\b/gi, 'estándares de calidad');
+      s = s.replace(/\bAPI 421\b/gi, 'normas de la industria');
+      s = s.replace(/\bPVDF\b/gi, 'PVDF');
+      s = s.replace(/\bPET\b/gi, 'PET');
+      s = s.replace(/\s+/g,' ').trim();
+      return s;
+    }
+
+    function clasificacionLinea(titulo, descripcion){
+      const h = normalizarTexto(titulo + ' ' + (descripcion||''));
+      const drives = /drive|transmision|rastra|retrofit/.test(h);
+      const lodos = /espesador|relaves|pasta|deshidratado|cabezales|skid/.test(h);
+      const clarif = /clarific|daf|flotacion|rapidstream|fisicoquimica|placas|rectangular|cuchillas|segmentadas|espiral|cabezal|digestor|silos|separador/.test(h);
+      const bio = /mbr|osmosis|ultrafiltracion|filtros|percolador|intercambio|resina|paquete/.test(h);
+      if(drives) return 'drives-retrofits-refacciones';
+      if(lodos) return 'lodos-espesamiento-filtracion';
+      if(clarif) return 'clarificacion-fisicoquimico';
+      if(bio) return 'biologico-membranas';
+      return 'biologico-membranas';
+    }
+
+    function parsearBaseTecnica(md){
+      if(!md) return [];
+      const bloques = String(md).split(/---\s*\n## /);
+      const equipos = [];
+      for(let i=0;i<bloques.length;i++){
+        let b = bloques[i];
+        if(i===0 && !b.startsWith('## ')) continue;
+        if(!b.startsWith('## ')) b = '## ' + b;
+        const m = b.match(/^##\s*([^\n]+)\n/);
+        if(!m) continue;
+        const titulo = m[1].trim();
+        const cuerpo = b.substring(m[0].length);
+        const desc = extraerSeccion(cuerpo, 'Descripción Técnica');
+        const repuestos = extraerSeccion(cuerpo, 'Repuestos, Consumibles y Componentes de Desgaste');
+        const principio = extraerSeccion(cuerpo, 'Principio de Operación, Materiales y Componentes');
+        const sku = extraerCampo(cuerpo, 'SKU');
+        const marca = extraerCampo(cuerpo, 'Marca');
+        const sector = extraerCampo(cuerpo, 'Sector/Aplicación');
+        const slug = slugify(titulo) || 'equipo-' + i;
+        const linea = clasificacionLinea(titulo, desc);
+        equipos.push({
+          id: slug,
+          titulo: sanitizarTextoHYDRI(titulo),
+          marca: sanitizarTextoHYDRI(marca)||'HYDRI',
+          sector: sanitizarTextoHYDRI(sector)||'',
+          sku: sanitizarTextoHYDRI(sku)||'',
+          descripcion: sanitizarTextoHYDRI(limpiarMD(desc)),
+          descripcionCompleta: sanitizarTextoHYDRI(limpiarMD((desc||'') + '\n\n' + (principio||''))),
+          repuestos: sanitizarTextoHYDRI(limpiarMD(repuestos)),
+          linea: linea
+        });
+      }
+      return equipos;
+    }
+
+    function pasarAMinusculasSinAcentos(t){ return normalizarTexto(t); }
+
+    function filtrarDatos(){
+      const texto = CAT_ING_TEXTO;
+      const linea = CAT_ING_LINEA;
+      return CAT_ING_DATOS.filter(e => {
+        const coincideLinea = linea === 'todos' || e.linea === linea;
+        if(!coincideLinea) return false;
+        if(!texto) return true;
+        const hay = pasarAMinusculasSinAcentos(e.titulo + ' ' + e.descripcion + ' ' + e.repuestos);
+        const palabras = texto.split(/\s+/).filter(w=>w.length>0);
+        return palabras.every(w => hay.includes(w));
+      });
+    }
+
+    function renderTarjeta(e){
+      const art = document.createElement('article');
+      art.className = 'tarjeta-catalogo';
+      art.id = 'cat-card-' + e.id;
+      art.setAttribute('data-linea', e.linea);
+      const chip = (e.linea==='biologico-membranas'?'Tratamiento Biológico y Membranas': e.linea==='clarificacion-fisicoquimico'?'Clarificación y Fisicoquímico': e.linea==='lodos-espesamiento-filtracion'?'Lodos, Espesamiento y Filtración': 'Drives, Retrofits y Refacciones');
+      const resumenCorto = e.descripcion.split('.').slice(0,2).join('.').trim() + (e.descripcion.includes('.')?'.':'');
+      art.innerHTML = `
+        <span class="chip">${chip}</span>
+        <h4>${escapeHtml(e.titulo)}</h4>
+        <p class="resumen">${escapeHtml(resumenCorto)}</p>
+        <button class="btn-ver-ficha" onclick="abrirFichaTecnica('${escapeAttr(e.id)}')" title="Ver ficha técnica de ${escapeHtml(e.titulo)}">Ver Ficha Técnica</button>
+      `;
+      return art;
+    }
+
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c])); }
+    function escapeAttr(s){ return String(s).replace(/'/g,"&#39;").replace(/"/g,"&quot;"); }
+
+    function renderCatalogoIngenieria(){
+      const datos = filtrarDatos();
+      const grid = document.getElementById('catalogo-grid');
+      const contador = document.getElementById('catalogo-total');
+      const btn = document.getElementById('catalogo-ver-todos');
+      const btnTexto = document.getElementById('catalogo-ver-todos-texto');
+      if(!grid || !contador) return;
+      grid.innerHTML = '';
+      const total = datos.length;
+      contador.textContent = total;
+      if(btn) btnTexto.textContent = CAT_ING_TODOS ? 'Mostrar menos' : 'Ver todos';
+      const mostrar = CAT_ING_TODOS ? total : Math.min(total, CAT_ING_INICIAL);
+      for(let i=0;i<mostrar;i++){
+        grid.appendChild(renderTarjeta(datos[i]));
+      }
+      // Ocultar el resto si no se muestra todo
+      if(!CAT_ING_TODOS && total > CAT_ING_INICIAL){
+        // ya no se renderizan, no hay nodos ocultos que manejar
+      }
+      if(btn) btn.style.display = total <= CAT_ING_INICIAL ? 'none' : 'flex';
+    }
+
+    function buscarCatalogoIngenieria(e){
+      CAT_ING_TEXTO = pasarAMinusculasSinAcentos(e.target.value);
+      CAT_ING_TODOS = false;
+      const btn = document.getElementById('catalogo-ver-todos');
+      const btnTexto = document.getElementById('catalogo-ver-todos-texto');
+      if(btn) btnTexto.textContent = 'Ver todos';
+      renderCatalogoIngenieria();
+    }
+
+    window.filtrarCatalogoLinea = function(linea, btnElement){
+      CAT_ING_LINEA = linea;
+      CAT_ING_TODOS = false;
+      document.querySelectorAll('#catalogo-filtros .linea-btn').forEach(b=>{
+        b.classList.remove('active','bg-brand-navy','text-white','border-brand-navy');
+        b.classList.add('bg-white','text-slate-600','border-slate-200');
+      });
+      if(btnElement){
+        btnElement.classList.remove('bg-white','text-slate-600','border-slate-200');
+        btnElement.classList.add('active','bg-brand-navy','text-white','border-brand-navy');
+      }
+      const btn = document.getElementById('catalogo-ver-todos');
+      const btnTexto = document.getElementById('catalogo-ver-todos-texto');
+      if(btn) btnTexto.textContent = 'Ver todos';
+      renderCatalogoIngenieria();
+    };
+
+    window.toggleMostrarTodosCatalogo = function(){
+      CAT_ING_TODOS = !CAT_ING_TODOS;
+      const btnTexto = document.getElementById('catalogo-ver-todos-texto');
+      if(btnTexto) btnTexto.textContent = CAT_ING_TODOS ? 'Mostrar menos' : 'Ver todos';
+      renderCatalogoIngenieria();
+    };
+
+    window.abrirFichaTecnica = function(id){
+      const equipo = CAT_ING_DATOS.find(e=>e.id===id);
+      if(!equipo) return;
+      window.FICHA_EQUIPO_ACTUAL = equipo;
+      document.getElementById('ficha-titulo').textContent = equipo.titulo;
+      document.getElementById('ficha-linea').textContent = (equipo.linea==='biologico-membranas'?'Tratamiento Biológico y Membranas': equipo.linea==='clarificacion-fisicoquimico'?'Clarificación y Fisicoquímico': equipo.linea==='lodos-espesamiento-filtracion'?'Lodos, Espesamiento y Filtración': 'Drives, Retrofits y Refacciones');
+      const lineaHtml = equipo.marca?`<p><strong>Marca / Suministro:</strong> ${escapeHtml(equipo.marca)}</p>`:'';
+      const sectorHtml = equipo.sector?`<p><strong>Sector / Aplicación:</strong> ${escapeHtml(equipo.sector)}</p>`:'';
+      const skuHtml = equipo.sku?`<p><strong>SKU:</strong> ${escapeHtml(equipo.sku)}</p>`:'';
+      let html = `<div class="ficha-pdf-header"><strong>HYDRI México</strong><span>Ingeniería y Suministro Directo de Equipos de Tratamiento de Agua</span></div><div class="ficha-bloque">${skuHtml}${lineaHtml}${sectorHtml}<h2>Descripción Técnica</h2><p>${escapeHtml(sanitizarTextoHYDRI(equipo.descripcionCompleta))}</p>`;
+      if(equipo.repuestos){
+        html += `<h2>Repuestos, Consumibles y Componentes de Desgaste</h2><p>${escapeHtml(sanitizarTextoHYDRI(equipo.repuestos))}</p>`;
+      }
+      html += `<div class="ficha-pdf-footer">Suministro, ingeniería y refaccionamiento exclusivo a través de HYDRI México. Solicite dimensionamiento en nuestro portal.</div></div>`;
+      document.getElementById('ficha-contenido').innerHTML = html;
+      const modal = document.getElementById('modal-ficha-tecnica');
+      modal.classList.remove('hidden');
+      modal.classList.add('visible');
+      document.body.style.overflow = 'hidden';
+      setTimeout(()=>{ const c=document.getElementById('ficha-contenido'); if(c) c.scrollTop=0; }, 30);
+    };
+
+    window.cerrarFichaTecnica = function(){
+      const modal = document.getElementById('modal-ficha-tecnica');
+      modal.classList.remove('visible');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    window.cerrarFichaTecnicaDesdeBackdrop = function(e){
+      const modal = document.getElementById('modal-ficha-tecnica');
+      if(e && e.target === modal) window.cerrarFichaTecnica();
+    };
+
+    window.descargarFichaAislada = function(equipo){
+      if(!equipo) return;
+      const contenedor = document.getElementById('contenedor-impresion-directa');
+      const lineaLabel = (equipo.linea==='biologico-membranas'?'Tratamiento Biológico y Membranas': equipo.linea==='clarificacion-fisicoquimico'?'Clarificación y Fisicoquímico': equipo.linea==='lodos-espesamiento-filtracion'?'Lodos, Espesamiento y Filtración': 'Drives, Retrofits y Refacciones');
+      contenedor.innerHTML = `
+        <div class="hoja-pdf">
+          <div class="header">
+            <strong>HYDRI México</strong>
+            <span>Ingeniería y Suministro Directo de Equipos de Tratamiento de Agua</span>
+          </div>
+          <div class="titulo">${escapeHtml(equipo.titulo)}</div>
+          <div class="meta">
+            <p><strong>Marca / Suministro:</strong> ${escapeHtml(equipo.marca || 'HYDRI')}</p>
+            ${equipo.sector ? `<p><strong>Sector / Aplicación:</strong> ${escapeHtml(equipo.sector)}</p>` : ''}
+            ${equipo.sku ? `<p><strong>SKU:</strong> ${escapeHtml(equipo.sku)}</p>` : ''}
+            <p><strong>Línea de servicio:</strong> ${lineaLabel}</p>
+          </div>
+          <h2>Descripción Técnica</h2>
+          <p>${escapeHtml(sanitizarTextoHYDRI(equipo.descripcionCompleta || equipo.descripcion || ''))}</p>
+          ${equipo.repuestos ? `<h2>Repuestos, Consumibles y Componentes de Desgaste</h2><p>${escapeHtml(sanitizarTextoHYDRI(equipo.repuestos))}</p>` : ''}
+          <div class="footer">Suministro, ingeniería y refaccionamiento exclusivo a través de HYDRI México. Solicite dimensionamiento en nuestro portal.</div>
+        </div>
+      `;
+      window.print();
+      contenedor.innerHTML = '';
+    };
+
+    window.descargarFichaAisladaPorId = function(id){
+      const equipo = CAT_ING_DATOS.find(e=>e.id===id);
+      if(equipo) descargarFichaAislada(equipo);
+    };
+
+    window.generarPDFRespuestaChat = function(titulo, contenidoHtml, equipoId){
+      const contenedor = document.getElementById('contenedor-impresion-directa');
+      const equipo = (typeof CAT_ING_DATOS !== 'undefined' && equipoId) ? CAT_ING_DATOS.find(e=>e.id===equipoId) : null;
+      const lineaLabel = equipo ? (equipo.linea==='biologico-membranas'?'Tratamiento Biológico y Membranas': equipo.linea==='clarificacion-fisicoquimico'?'Clarificación y Fisicoquímico': equipo.linea==='lodos-espesamiento-filtracion'?'Lodos, Espesamiento y Filtración': 'Drives, Retrofits y Refacciones') : '';
+      contenedor.innerHTML = `
+        <div class="hoja-pdf">
+          <div class="header">
+            <strong>HYDRI México</strong>
+            <span>Ingeniería y Suministro Directo de Equipos de Tratamiento de Agua</span>
+          </div>
+          <div class="titulo">${escapeHtml(titulo)}</div>
+          <div class="meta">
+            ${equipo ? `<p><strong>Marca / Suministro:</strong> ${escapeHtml(equipo.marca || 'HYDRI')}</p>` : ''}
+            ${equipo && equipo.sector ? `<p><strong>Sector / Aplicación:</strong> ${escapeHtml(equipo.sector)}</p>` : ''}
+            ${equipo && equipo.sku ? `<p><strong>SKU:</strong> ${escapeHtml(equipo.sku)}</p>` : ''}
+            ${lineaLabel ? `<p><strong>Línea de servicio:</strong> ${lineaLabel}</p>` : ''}
+            <p><strong>Consulta atendida por:</strong> Ing. Rubí (HYDRI Preventa Senior)</p>
+          </div>
+          <h2>Respuesta Técnica</h2>
+          <div class="respuesta-chat">${contenidoHtml}</div>
+          ${equipo && equipo.descripcionCompleta ? `<h2>Especificaciones del Equipo</h2><p>${escapeHtml(sanitizarTextoHYDRI(equipo.descripcionCompleta || equipo.descripcion || ''))}</p>` : ''}
+          <div class="footer">Suministro, ingeniería y refaccionamiento exclusivo a través de HYDRI México. Solicite dimensionamiento en nuestro portal.</div>
+        </div>
+      `;
+      window.print();
+      contenedor.innerHTML = '';
+    };
+
+    // Inicializar catálogo de ingeniería
+    (function initCatalogoIngenieria(){
+      const md = window.BASE_TECNICA_HYDRI_MD || '';
+      CAT_ING_DATOS = parsearBaseTecnica(md);
+      const input = document.getElementById('catalogo-buscar');
+      if(input) input.addEventListener('input', buscarCatalogoIngenieria);
+      renderCatalogoIngenieria();
+      // Renderizar los 26 equipos del catálogo de ingeniería en la grid principal (#catalogGrid)
+      if (typeof renderCatalogGrid === 'function') {
+        renderCatalogGrid(CAT_ING_DATOS);
+      }
+      // Cerrar modal con ESC
+      document.addEventListener('keydown', function(e){
+        if(e.key==='Escape') window.cerrarFichaTecnica();
+      });
+    })();
+  </script>
+
+</body>
+</html>
